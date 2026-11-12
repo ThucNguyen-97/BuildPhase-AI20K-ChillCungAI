@@ -1,49 +1,55 @@
-# Nhật ký tuần 01 · dd/mm – dd/mm/yyyy
+# Nhật ký tuần 01 · 10/11 – 12/11/2026
 
-> **File ví dụ** — tên, số liệu và link đều là giả. Tuần mới thì copy
-> [`_mau-tuan.md`](_mau-tuan.md) thành `tuan-02.md`.
 
-**Lead tuần này:** @thanh-vien-a
-**Dữ liệu / task CVAT:** Ảnh giao thông đô thị — [task 12](https://cvat.example.com/tasks/12)
+**Lead tuần này:** Đinh Đức Hiếu, Doãn Thị Phương Thảo
+**Dữ liệu / task CVAT:** Ảnh giao thông đô thị — [task 208](https://cvat.edufun.ai/tasks/208)
 
 ## Thành viên và phân công
 
 | Thành viên | Vị trí | Phân công tuần này |
 |---|---|---|
-| Nguyễn Văn A (@thanh-vien-a) | Lead | Chia job, chốt edge case, review xác suất 10% mọi job |
-| Trần Thị B (@thanh-vien-b) | Annotator | Job 101, 102 |
-| Lê Văn C (@thanh-vien-c) | Annotator | Job 103, 104 |
-| Phạm Thị D (@thanh-vien-d) | Reviewer · Annotator | Review job 101–104; gán job 105 |
+| Đinh Đức Hiếu | Lead Job 889-893 | Job 890, 188 |
+| Doãn Thị Phương Thảo | Lead Job 189-191 | Review job 890, 188 ; gán job 889, 187 |
+| Nguyễn Quốc Thắng | Reviewer · Annotator | Review job 889, 187; gán Job 891, 189 |
+| Nguyễn Hoài Nam | Reviewer · Annotator | Review job 891, 189; gán Job 892, 190 |
+| Nguyễn Quang Thức | Reviewer · Annotator | Review job 892, 190; gán job 893, 191 |
 
-Phạm Thị D vừa review vừa gán, nên job 105 do Lead review.
+
+Nguyễn Quang Thức vừa review vừa gán, nên job 893, 191 do Lead review.
 
 ## Công việc
 
 | # | Nội dung công việc | Annotator | Reviewer | Hoàn thành | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | Job 101 — 250 ảnh, bbox `xe_may` / `o_to` / `nguoi` | @thanh-vien-b | @thanh-vien-d | ✅ 100% | Review trả lại 12 ảnh, đã sửa xong |
-| 2 | Job 102 — 250 ảnh, cùng nhãn | @thanh-vien-b | @thanh-vien-d | 🟡 70% |  |
-| 3 | Job 103 — 250 ảnh, cùng nhãn | @thanh-vien-c | @thanh-vien-d | ⛔ 30% | Dừng, chờ chốt [P-002](../problem-backlog.md#p-002) |
-| 4 | Job 104 — 250 ảnh, cùng nhãn | @thanh-vien-c | @thanh-vien-d | ⬜ 0% | Làm sau job 103 |
-| 5 | Job 105 — 250 ảnh, cùng nhãn | @thanh-vien-d | @thanh-vien-a | 🟡 40% |  |
-| 6 | Đọc lại guideline §3, gom các ca chưa rõ | @thanh-vien-a | — | ✅ 100% | Ra P-001, P-002 |
-| 7 | Rà lại job 101 theo QĐ-001 | @thanh-vien-b | @thanh-vien-d | ✅ 100% | Sửa 37 ảnh người ngồi sau |
+| 1 | Job 187 — 20 ảnh, bbox `road` / `sidewalk` / `building` / `wall` / `fence` / `pole` / `traffic_light` / `traffic_sign` / `vegetation` / `terrain` / `sky` / `person` / `rider` / `car` / `truck` / `bus` / `train` / `motorcycle` / `bicycle` | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | ⬜ 0% |
+| 2 | Job 188 — 20 ảnh, cùng nhãn | Đinh Đức Hiếu | Doãn Thị Phương Thảo | ⬜ 0% |  |
+| 3 | Job 189 — 20 ảnh, cùng nhãn | Nguyễn Quốc Thắng | Nguyễn Hoài Nam | ⬜ 0% | Dừng, chờ chốt [P-002](../problem-backlog.md#p-002) |
+| 4 | Job 190 — 20 ảnh, cùng nhãn | Nguyễn Hoài Nam | Nguyễn Quang Thức | ⬜ 0% | Làm sau job 103 |
+| 5 | Job 191 — 20 ảnh, cùng nhãn | Nguyễn Quang Thức | Đinh Đức Hiếu | ⬜ 0% |  |
+| 6 | Job 889 — 20 ảnh, segmentation `road` / `sidewalk` / `building` / `wall` / `fence` / `pole` / `traffic_light` / `traffic_sign` / `vegetation` / `terrain` / `sky` / `person` / `rider` / `car` / `truck` / `bus` / `train` / `motorcycle` / `bicycle` | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | ⬜ 0% | 
+| 7 | Job 890 — 20 ảnh, cùng nhãn | Đinh Đức Hiếu | Doãn Thị Phương Thảo | ⬜ 0% |  
+| 8 | Job 891 — 20 ảnh, cùng nhãn | Nguyễn Quốc Thắng | Nguyễn Hoài Nam | ⬜ 0% |  
+| 9 | Job 892 — 20 ảnh, cùng nhãn | Nguyễn Hoài Nam | Nguyễn Quang Thức | ⬜ 0% |  
+| 10 | Job 893 — 20 ảnh, cùng nhãn | Nguyễn Quang Thức | Đinh Đức Hiếu | ⬜ 0% |   
+| 11 | Đọc lại guideline §3, gom các ca chưa rõ | Đinh Đức Hiếu | — | ✅ 100% | Ra P-001, P-002 |
 
 Mức hoàn thành: ✅ xong **và đã qua review** · 🟡 đang làm (ghi %) · ⛔ bị chặn (ghi lý do) · ⬜ chưa bắt đầu
 
 ## Tổng kết
 
-- Đã gán: 425 / 1.250 ảnh (34%)
-- Qua review lần đầu: 88% (trả lại 51 ảnh)
+- Đã gán: 74 / 200 ảnh (37%)
+- Qua review lần đầu: 
 - Edge case mới: P-001, P-002, P-003 — đã chốt P-001 thành [QĐ-001](../so-quyet-dinh.md#qđ-001)
 
 ## Vướng mắc
 
-- P-002 (xe bị che khuất) chưa chốt nên job 103 phải dừng. Lead đã gửi câu hỏi lên BTC.
-- P-003: vẽ lại box y hệt qua các frame liên tiếp mất ~40% thời gian job 105.
-  Đang cân nhắc làm tool trong [`source-tool/`](../source-tool/).
+- P-002 (xe bị che khuất) chưa chốt nên job 890 phải dừng. Lead đã gửi câu hỏi lên mentor.
+- P-003: vẽ lại box y hệt qua các frame liên tiếp mất ~40% thời gian qua nhiều job.
+- P-004: Chưa phân biệt được truck và bus ở 1 vài ảnh.
+- P-005: Các ligth traffic nhỏ mờ, nhưng thấy tín hiệu đèn có đánh dấu không
+- P-006: Phân vân giữa driable và alternative area
 
-## Kế hoạch tuần 02
+## Kế hoạch tuần 01 buổi 2
 
 - Chốt P-002, mở lại job 103.
 - Xong job 102, 104, 105.
