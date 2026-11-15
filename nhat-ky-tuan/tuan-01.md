@@ -26,10 +26,10 @@ vòng lại cho Đinh Đức Hiếu, nên không ai review job do chính mình g
 
 | # | Nội dung công việc | Annotator | Reviewer | Hoàn thành | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | Job 187 — 20 ảnh, bbox `pedestrian` / `rider` / `car` / `truck` / `bus` / `motorcycle` / `bicycle` / `traffic light` / `traffic sign`, vùng `area/direct` / `area/alternative`, vạch `lane/*` | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | ❔ | Tài khoản đang dùng không xem được job này |
+| 1 | Job 187 — 20 ảnh, bbox `pedestrian` / `rider` / `car` / `truck` / `bus` / `motorcycle` / `bicycle` / `traffic light` / `traffic sign`, vùng `area/direct` / `area/alternative`, vạch `lane/*` | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | 🟡 20/20 frame | Đang review (stage validation) |
 | 2 | Job 188 — 20 ảnh, cùng nhãn | Đinh Đức Hiếu | Doãn Thị Phương Thảo | 🟡 20/20 frame | Gán xong, chưa nộp review (stage `annotation`) |
-| 3 | Job 189 — 20 ảnh, cùng nhãn | Nguyễn Quốc Thắng | Nguyễn Hoài Nam | ❔ | Tài khoản đang dùng không xem được job này |
-| 4 | Job 190 — 20 ảnh, cùng nhãn | Nguyễn Hoài Nam | Nguyễn Quang Thức | ❔ | Tài khoản đang dùng không xem được job này |
+| 3 | Job 189 — 20 ảnh, cùng nhãn | Nguyễn Quốc Thắng | Nguyễn Hoài Nam | 🟡 20/20 frame | Gán xong, chưa nộp review (stage `annotation`) |
+| 4 | Job 190 — 20 ảnh, cùng nhãn | Nguyễn Hoài Nam | Nguyễn Quang Thức | 🟡 20/20 frame  |Gán xong, chưa nộp review (stage `annotation`)|
 | 5 | Job 191 — 20 ảnh, cùng nhãn | Nguyễn Quang Thức | Đinh Đức Hiếu | 🟡 20/20 frame | Gán xong nhưng job vẫn ở trạng thái `new`, chưa nộp review |
 | 6 | Job 889 — 20 ảnh, segmentation `road` / `sidewalk` / `building` / `wall` / `fence` / `pole` / `traffic_light` / `traffic_sign` / `vegetation` / `terrain` / `sky` / `person` / `rider` / `car` / `truck` / `bus` / `train` / `motorcycle` / `bicycle` | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | 🟡 20/20 frame | 15/11: sửa chồng lấn + tên nhãn ở frame 0–2, gán tay (`manual`) thêm frame 3–19 và phần trống frame 0–2 → 430 shape (178 polygon, 252 mask). Biên còn thô, cần người gán chỉnh lại trước khi nộp review |
 | 7 | Job 890 — 20 ảnh, cùng nhãn | Đinh Đức Hiếu | Doãn Thị Phương Thảo | 🟡 20/20 frame | Đang review (stage `validation`) |
