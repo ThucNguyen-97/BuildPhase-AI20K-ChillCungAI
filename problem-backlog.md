@@ -31,6 +31,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 | [P-017](#p-017) | Mặt quá nhỏ / ảnh tối, không đặt được 50 điểm trong sai số ±5 px | Guideline chưa nói tới | — | 🔴 Mở | — |
 | [P-018](#p-018) | Mắt, lông mày bị che (tay, kính, mặt nghiêng): `occluded` hay `outside` | Guideline mơ hồ | — | 🔴 Mở | — |
 | [P-019](#p-019) | Gần như không thấy mặt: bỏ qua frame hay gán `outside` từng skeleton | Guideline chưa nói tới | — | 🔴 Mở | — |
+| [P-020](#p-020) | Pose: ảnh tối, nhoè, không phân biệt được người lái với ghế — bỏ frame hay gán toàn bộ Outside | Guideline chưa nói tới | §4, §5 | 🔴 Mở | — |
+| [P-021](#p-021) | Pose: ảnh có 3 cỡ khác nhau, guideline ghi 960 × 540 — sai số ±5 / ±20 px tính theo cỡ nào | Guideline mâu thuẫn | §1, §2 | 🔴 Mở | — |
 
 **Loại**
 
@@ -429,6 +431,43 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Coi là không có mặt, không gán gì cho frame.
   2. Vẫn tạo 7 skeleton, toàn bộ điểm không thấy đánh `outside`.
 - **Xử lý tạm trong lúc chờ:**
+- **Kết quả:** 🔴 Mở
+
+## P-020
+
+**Pose: ảnh tối, nhoè, không phân biệt được người lái với ghế — bỏ frame hay gán toàn bộ Outside**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline:** HumanPose-17 §4 — "Ảnh thiếu sáng, mờ, nhòe: chủ động nội suy, bàn với team"; §4 — "Không có người lái thì bỏ qua"
+- **Người phát hiện:** Đinh Đức Hiếu · 17/11/2026 (issue `LOW_VISIBILITY` trên CVAT)
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/383/jobs/1527?frame=34 — ảnh hồng ngoại tối, nhoè chuyển động, chỉ thấy một cánh tay giơ lên và phần áo
+- **Mô tả:** Không xác định được đầu, vai, hông, gối của người lái. Guideline chỉ nói "nội suy hợp lý" cho ảnh mờ và "bỏ qua"
+  khi không có người lái, nhưng không nói trường hợp có người lái mà không nhìn ra được. Hiện frame 34 đã có skeleton
+  dù issue ghi "chưa gán". Cùng kiểu với [P-019](#p-019) (task face), nhưng khác guideline nên cần chốt riêng.
+- **Các cách hiểu:**
+  1. Vẫn tạo 1 skeleton đủ 17 điểm; điểm suy ra được (cánh tay) đánh Visible/Occluded, còn lại Outside.
+  2. Coi như không nhìn thấy người lái, bỏ qua frame.
+- **Xử lý tạm trong lúc chờ:** giữ skeleton hiện có, team vote theo §5 rồi gửi mentor chốt.
+- **Kết quả:** 🔴 Mở
+
+## P-021
+
+**Pose: ảnh có 3 cỡ khác nhau, guideline ghi 960 × 540 — sai số ±5 / ±20 px tính theo cỡ nào**
+
+- **Loại:** Guideline mâu thuẫn
+- **Mục guideline:** HumanPose-17 §1 — "Ảnh 960 x 540 pixel"; §2 — sai số ±5 px (visible), ±20 px (occluded)
+- **Người phát hiện:** Nguyễn Quốc Thắng · 19/11/2026 (rà CVAT)
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/383/jobs/1528?frame=64 — ảnh 512 × 424, xoay 90°, vai rộng khoảng 69 px
+  - https://cvat.edufun.ai/tasks/383/jobs/1528?frame=63 — ảnh 960 × 540, xoay 90°
+  - https://cvat.edufun.ai/tasks/383/jobs/1528?frame=60 — ảnh 1280 × 1024, vai rộng khoảng 305 px
+- **Mô tả:** Task 383 trộn ảnh 512 × 424, 960 × 540 và 1280 × 1024, nhiều ảnh bị xoay 90°. Sai số cố định ±5 px ở ảnh
+  512 × 424 rộng tương đương ±12 px ở ảnh 1280 × 1024, nên cùng một mức lệch có ảnh đạt, có ảnh không.
+- **Các cách hiểu:**
+  1. Áp dụng ±5 / ±20 px theo pixel thật của từng ảnh.
+  2. Quy đổi sai số theo tỉ lệ cỡ ảnh so với 960 × 540.
+- **Xử lý tạm trong lúc chờ:** reviewer áp dụng ±5 / ±20 px theo pixel thật; ghi lại frame nghi ngờ.
 - **Kết quả:** 🔴 Mở
 
 ---
