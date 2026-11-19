@@ -28,6 +28,9 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 | [P-014](#p-014) | Người đang đi xe: `person` hay `rider` | Guideline mơ hồ | — | 🗣️ Đang bàn | [QĐ-007](so-quyet-dinh.md#qđ-007) (đề xuất) |
 | [P-015](#p-015) | Polyline làn đường chỉ có 2 điểm, không bám đường cong | Guideline chưa nói tới | — | 🗣️ Đang bàn | [QĐ-004](so-quyet-dinh.md#qđ-004) (đề xuất) |
 | [P-016](#p-016) | Nhật ký ghi 100% nhưng CVAT chỉ có nhãn ở vài frame | Pain point công cụ | — | 🗣️ Đang bàn | [QĐ-008](so-quyet-dinh.md#qđ-008) (đề xuất) |
+| [P-017](#p-017) | Mặt quá nhỏ / ảnh tối, không đặt được 50 điểm trong sai số ±5 px | Guideline chưa nói tới | — | 🔴 Mở | — |
+| [P-018](#p-018) | Mắt, lông mày bị che (tay, kính, mặt nghiêng): `occluded` hay `outside` | Guideline mơ hồ | — | 🔴 Mở | — |
+| [P-019](#p-019) | Gần như không thấy mặt: bỏ qua frame hay gán `outside` từng skeleton | Guideline chưa nói tới | — | 🔴 Mở | — |
 
 **Loại**
 
@@ -367,6 +370,66 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Nhắc *Ctrl+S* thường xuyên, bật auto-save trong Settings của CVAT.
   2. Viết script nhỏ trong [`source-tool/`](source-tool/) gọi API CVAT, đếm frame có nhãn của từng job để điền nhật ký.
 - **Kết quả:** 🗣️ Đang bàn — [QĐ-008](so-quyet-dinh.md#qđ-008) (đề xuất)
+
+## P-017
+
+**Mặt quá nhỏ / ảnh tối, không đặt được 50 điểm trong sai số ±5 px**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline:** —
+- **Người phát hiện:** Đinh Đức Hiếu · 17/11/2026 (issue trên CVAT)
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=35 — ảnh hồng ngoại, người lái cúi đọc giấy, đeo kính; phóng to quá mờ để xác định khoé mắt, bờ mi, bờ môi
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=39 — ảnh 512×424, mặt chỉ khoảng 35 px, đeo kính, quay nghiêng
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=40 — ảnh tối, người lái ngả ra sau, mặt nghiêng mạnh và rất nhỏ
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=48 — ảnh tối, mặt nghiêng mạnh, tay đưa lên gần mặt
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=58 — người lái nằm nghiêng, mặt sát mép phải và bị cắt, ảnh tối
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=59 — mặt khoảng 30 px, nghiêng 3/4
+- **Mô tả:** Ảnh 512×424, mặt người lái chỉ 30–35 px, nhiều ảnh tối. Phóng to thì vỡ hạt, không xác định được vị trí
+  điểm trong sai số ±5 px. Guideline chưa nói mặt nhỏ / mờ tới mức nào thì vẫn phải gán.
+- **Các cách hiểu:**
+  1. Vẫn gán đủ 7 skeleton, điểm không chắc đánh `occluded`.
+  2. Chỉ gán phần xác định được, phần còn lại `outside`.
+  3. Đặt ngưỡng kích thước mặt; nhỏ hơn ngưỡng thì bỏ qua frame.
+- **Xử lý tạm trong lúc chờ:**
+- **Kết quả:** 🔴 Mở
+
+## P-018
+
+**Mắt, lông mày bị che (tay, kính, mặt nghiêng): `occluded` hay `outside`**
+
+- **Loại:** Guideline mơ hồ
+- **Mục guideline:** —
+- **Người phát hiện:** Đinh Đức Hiếu · 17/11/2026 (issue trên CVAT)
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=42 — mặt nghiêng 3/4, đeo kính, mắt sau tròng kính bị mờ
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=45 — người lái đưa tay che mắt, lông mày và mắt bị tay che
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=53 — mặt nghiêng hẳn (profile), tròng kính nhìn từ cạnh che mất mắt, không phân biệt được lông mày trái/phải
+- **Mô tả:** Mắt và lông mày vẫn nằm trong ảnh nhưng bị vật khác che, hoặc bị chính khuôn mặt che khi nghiêng.
+  Chưa rõ khi nào đánh `occluded` (ước lượng vị trí) và khi nào đánh `outside` (bỏ điểm).
+- **Các cách hiểu:**
+  1. Bị vật che (tay, kính) → `occluded`, ước lượng vị trí; bị chính mặt che khi nghiêng → `outside`.
+  2. Không thấy được thì đều `outside`.
+- **Xử lý tạm trong lúc chờ:**
+- **Kết quả:** 🔴 Mở
+
+## P-019
+
+**Gần như không thấy mặt: bỏ qua frame hay gán `outside` từng skeleton**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline:** —
+- **Người phát hiện:** Đinh Đức Hiếu · 17/11/2026 (issue trên CVAT)
+- **Link CVAT:**
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=46 — người lái cúi gằm, tóc che gần hết mặt
+  - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=40 — mặt nghiêng mạnh, rất nhỏ; hỏi gán `outside` từng skeleton hay bỏ qua frame
+- **Mô tả:** Khi gần như không nhìn thấy mặt, chưa rõ có tính là "không có mặt" để bỏ qua frame, hay vẫn phải tạo đủ
+  7 skeleton với các điểm `outside`. Frame 46 cần mentor xác nhận.
+- **Các cách hiểu:**
+  1. Coi là không có mặt, không gán gì cho frame.
+  2. Vẫn tạo 7 skeleton, toàn bộ điểm không thấy đánh `outside`.
+- **Xử lý tạm trong lúc chờ:**
+- **Kết quả:** 🔴 Mở
 
 ---
 
