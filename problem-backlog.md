@@ -387,6 +387,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=48 — ảnh tối, mặt nghiêng mạnh, tay đưa lên gần mặt
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=58 — người lái nằm nghiêng, mặt sát mép phải và bị cắt, ảnh tối
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=59 — mặt khoảng 30 px, nghiêng 3/4
+  - https://cvat.edufun.ai/tasks/454/jobs/1881?frame=92 — `G04_093.jpg`: ảnh mờ, không thấy rõ nét viền môi ngoài và môi trong (bổ sung 22/11/2026)
 - **Mô tả:** Ảnh 512×424, mặt người lái chỉ 30–35 px, nhiều ảnh tối. Phóng to thì vỡ hạt, không xác định được vị trí
   điểm trong sai số ±5 px. Guideline chưa nói mặt nhỏ / mờ tới mức nào thì vẫn phải gán.
 - **Các cách hiểu:**
@@ -425,6 +426,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=46 — người lái cúi gằm, tóc che gần hết mặt
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=40 — mặt nghiêng mạnh, rất nhỏ; hỏi gán `outside` từng skeleton hay bỏ qua frame
+  - https://cvat.edufun.ai/tasks/454/jobs/1881?frame=112 — `G04_113.jpg`: người lái quay mặt đi; hỏi có được đánh `outside` toàn bộ không (bổ sung 22/11/2026)
 - **Mô tả:** Khi gần như không nhìn thấy mặt, chưa rõ có tính là "không có mặt" để bỏ qua frame, hay vẫn phải tạo đủ
   7 skeleton với các điểm `outside`. Frame 46 cần mentor xác nhận.
 - **Các cách hiểu:**
