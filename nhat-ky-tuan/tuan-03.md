@@ -1,5 +1,5 @@
 # Nhật ký tuần 03 · 23/11 – 29/11/2026
-Cập nhật lần cuối: 23/11
+Cập nhật lần cuối: 24/11/2026
 
 **Lead tuần này:** Nguyễn Quang Thức 
 **Dữ liệu / task CVAT:** 3D Cuboid (`CUBOID3D`) — [task 636](https://cvat.edufun.ai/tasks/636)  
@@ -19,17 +19,17 @@ Cập nhật lần cuối: 23/11
 | # | Nội dung công việc | Annotator | Reviewer | Hoàn thành | Ghi chú |
 |---|---|---|---|---|---|
 | 1 | Job 2672  | Doãn Thị Phương Thảo | Nguyễn Hoài Nam | 🟡 Đang làm · 0/40 frame | 0% |
-| 2 | Job 2673  | Đinh Đức Hiếu | Nguyễn Quốc Thắng | 🟡 Đang làm · 0/40 frame | 0% |
-| 3 | Job 2674  | Nguyễn Quốc Thắng | Doãn Thị Phương Thảo | 🟡 Đang làm · 0/40 frame | 0% |
-| 4 | Job 2675  | Nguyễn Hoài Nam | Đinh Đức Hiếu | 🟡 Đang làm · 0/40 frame | 0% |
-| 5 | Job 2676  | Nguyễn Quang Thức | Doãn Thị Phương Thảo | 🟡 Đang làm · 0/40 frame | 0% |
+| 2 | Job 2673  | Đinh Đức Hiếu | Doãn Thị Phương Thảo | 🟡 Đang làm · 10/40 frame | 25% |
+| 3 | Job 2674  | Nguyễn Quốc Thắng | Đinh Đức Hiếu | 🟡 Đang làm · 5/40 frame | 12,5% |
+| 4 | Job 2675  | Nguyễn Hoài Nam | Nguyễn Quốc Thắng | 🟡 Đang làm · 39/40 frame | 97,5% |
+| 5 | Job 2676  | Nguyễn Quang Thức | Doãn Thị Phương Thảo | 🟡 Đang làm · 35/40 frame | 87,5% |
 |  |
 
 Mức hoàn thành: ✅ xong **và đã qua review** · 🟡 đang làm (ghi %) · ⛔ bị chặn (ghi lý do) · ⬜ chưa bắt đầu
 
 ## Tổng kết
 
-- Đã gán: **0 / 200 frame** (5 job × 40 frame) — cập nhật theo CVAT.
+- Đã gán: **89 / 200 frame (44,5%)** (5 job × 40 frame) — cập nhật theo CVAT.
 - Qua review lần đầu: **0 / 5 job**.
 - Edge case mới / đã chốt: chưa ghi nhận; cập nhật vào `problem-backlog.md` và `so-quyet-dinh.md` khi phát sinh.
 
