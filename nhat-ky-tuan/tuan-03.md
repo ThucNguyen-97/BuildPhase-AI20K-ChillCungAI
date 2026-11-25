@@ -1,5 +1,5 @@
 # Nhật ký tuần 03 · 23/11 – 29/11/2026
-Cập nhật lần cuối: 24/11/2026
+Cập nhật lần cuối: 25/11/2026
 
 **Lead tuần này:** Nguyễn Quang Thức 
 **Dữ liệu / task CVAT:** 3D Cuboid (`CUBOID3D`) — [task 636](https://cvat.edufun.ai/tasks/636)  
@@ -18,11 +18,11 @@ Cập nhật lần cuối: 24/11/2026
 
 | # | Nội dung công việc | Annotator | Reviewer | Hoàn thành | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | Job 2672  | Doãn Thị Phương Thảo | Nguyễn Hoài Nam | 🟡 Đang làm · 0/40 frame | 0% |
-| 2 | Job 2673  | Đinh Đức Hiếu | Doãn Thị Phương Thảo | 🟡 Đang làm · 10/40 frame | 25% |
-| 3 | Job 2674  | Nguyễn Quốc Thắng | Đinh Đức Hiếu | 🟡 Đang làm · 5/40 frame | 12,5% |
-| 4 | Job 2675  | Nguyễn Hoài Nam | Nguyễn Quốc Thắng | 🟡 Đang làm · 39/40 frame | 97,5% |
-| 5 | Job 2676  | Nguyễn Quang Thức | Doãn Thị Phương Thảo | 🟡 Đang làm · 35/40 frame | 87,5% |
+| 1 | Job 2672  | Doãn Thị Phương Thảo | Nguyễn Hoài Nam | 🟡 Đang làm · 15/40 frame | 37,5% |
+| 2 | Job 2673  | Đinh Đức Hiếu | Doãn Thị Phương Thảo | ✅ Xong · 40/40 frame | chưa chuyển qua review |
+| 3 | Job 2674  | Nguyễn Quốc Thắng | Đinh Đức Hiếu | 🟡 Đang làm · 30/40 frame | 75% |
+| 4 | Job 2675  | Nguyễn Hoài Nam | Nguyễn Quốc Thắng | ✅ Xong · 40/40 frame | chưa chuyển qua review |
+| 5 | Job 2676  | Nguyễn Quang Thức | Doãn Thị Phương Thảo | ✅ Xong · 40/40 frame | chưa chuyển qua review |
 |  |
 
 Mức hoàn thành: ✅ xong **và đã qua review** · 🟡 đang làm (ghi %) · ⛔ bị chặn (ghi lý do) · ⬜ chưa bắt đầu
