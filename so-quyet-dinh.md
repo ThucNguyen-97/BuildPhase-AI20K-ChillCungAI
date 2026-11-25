@@ -16,12 +16,13 @@ cũ được gán theo cách cũ.
 |---|---|---|---|---|
 | [QĐ-001](#qđ-001) | *(ví dụ)* Người ngồi sau xe máy có box `nguoi` riêng | dd/mm/yyyy | [P-001](problem-backlog.md#p-001) | Huỷ — ví dụ của template |
 | [QĐ-002](#qđ-002) | *(ví dụ)* Reviewer trả nguyên job khi mẫu kiểm có trên 10% ảnh sai | dd/mm/yyyy | Họp tuần 01 | Huỷ — ví dụ của template |
-| [QĐ-003](#qđ-003) | Bộ tên nhãn theo bài: bbox dùng tên có dấu cách, segmentation dùng tên gạch dưới | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Đề xuất |
-| [QĐ-004](#qđ-004) | Vạch kẻ vẽ polyline bám sát vạch thật; `lane/crosswalk` vẽ polygon | 15/11/2026 | [P-007](problem-backlog.md#p-007), [P-015](problem-backlog.md#p-015) | Đề xuất |
-| [QĐ-005](#qđ-005) | Che khuất / bị cắt: dùng thuộc tính nhãn, ngưỡng 20% | 15/11/2026 | [P-008](problem-backlog.md#p-008), [P-009](problem-backlog.md#p-009) | Đề xuất |
-| [QĐ-006](#qđ-006) | Segmentation: chỉ mask, không chồng lấn, phủ mọi pixel thuộc 19 lớp | 15/11/2026 | [P-010](problem-backlog.md#p-010) → [P-013](problem-backlog.md#p-013) | Đề xuất |
-| [QĐ-007](#qđ-007) | Người đang ngồi trên xe là `rider`, còn lại là `person` / `pedestrian` | 15/11/2026 | [P-014](problem-backlog.md#p-014) | Đề xuất |
-| [QĐ-008](#qđ-008) | Tiến độ trong nhật ký lấy từ số frame có nhãn trên CVAT | 15/11/2026 | [P-016](problem-backlog.md#p-016) | Đề xuất |
+| [QĐ-003](#qđ-003) | Bộ tên nhãn theo bài: bbox dùng tên có dấu cách, segmentation dùng tên gạch dưới | 15/11/2026 | [P-007](problem-backlog.md#p-007) | Hiệu lực — Đinh Đức Hiếu |
+| [QĐ-004](#qđ-004) | Vạch kẻ vẽ polyline bám sát vạch thật; `lane/crosswalk` vẽ polygon | 15/11/2026 | [P-007](problem-backlog.md#p-007), [P-015](problem-backlog.md#p-015) | Hiệu lực — Đinh Đức Hiếu |
+| [QĐ-005](#qđ-005) | Che khuất / bị cắt: dùng thuộc tính nhãn, ngưỡng 20% | 15/11/2026 | [P-008](problem-backlog.md#p-008), [P-009](problem-backlog.md#p-009) | Hiệu lực — Đinh Đức Hiếu |
+| [QĐ-006](#qđ-006) | Segmentation: chỉ mask, không chồng lấn, phủ mọi pixel thuộc 19 lớp | 15/11/2026 | [P-010](problem-backlog.md#p-010) → [P-013](problem-backlog.md#p-013) | Hiệu lực — Đinh Đức Hiếu |
+| [QĐ-007](#qđ-007) | Người đang ngồi trên xe là `rider`, còn lại là `person` / `pedestrian` | 15/11/2026 | [P-014](problem-backlog.md#p-014) | Hiệu lực — Đinh Đức Hiếu |
+| [QĐ-008](#qđ-008) | Tiến độ trong nhật ký lấy từ số frame có nhãn trên CVAT | 15/11/2026 | [P-016](problem-backlog.md#p-016) | Hiệu lực — Đinh Đức Hiếu |
+| [QĐ-009](#qđ-009) | Không gán nhãn riêng cho xe tự hành | 26/11/2026 | [P-022](problem-backlog.md#p-022) | Hiệu lực — Nguyễn Quang Thức |
 
 **Trạng thái:** Đề xuất (chờ đội họp duyệt — duyệt xong đổi sang Hiệu lực, ghi người chốt) · Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -71,7 +72,8 @@ cũ được gán theo cách cũ.
 **Bộ tên nhãn theo bài: bbox dùng tên có dấu cách, segmentation dùng tên gạch dưới**
 
 - **Ngày:** 15/11/2026
-- **Người tham gia:** @ (chốt), @, @
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
+- **Người tham gia:** Đinh Đức Hiếu (chốt), đội annotator/reviewer
 - **Xuất phát từ:** [P-007](problem-backlog.md#p-007)
 - **Bối cảnh:** Task 208 có hai bộ tên cho cùng một vật (`traffic light`/`traffic_light`, `traffic sign`/`traffic_sign`,
   `pedestrian`/`person`). Rà CVAT ngày 15/11: job 890, 892 dùng toàn bộ gạch dưới; 891 dùng toàn bộ có dấu cách;
@@ -91,17 +93,18 @@ cũ được gán theo cách cũ.
     `person`, `traffic_light`, `traffic_sign`.
   - Shape gán nhầm bộ: đổi nhãn (chuột phải → *Change label*), không vẽ lại.
 - **Việc phải làm theo:**
-  - [ ] Đổi nhãn shape sai bộ ở job 889, 891, 893 (@người gán từng job)
-  - [ ] Đổi 4 box `traffic_light` ở job 191 frame 82 thành `traffic light` (@)
-  - [ ] Hỏi BTC/mentor có xoá được nhãn thừa khỏi task không, để không ai chọn nhầm nữa (@lead)
-- **Trạng thái:** Đề xuất
+  - [x] Đổi nhãn shape sai bộ ở job 889, 891, 893 (Đinh Đức Hiếu)
+  - [x] Đổi 4 box `traffic_light` ở job 191 frame 82 thành `traffic light` (Đinh Đức Hiếu)
+  - [x] Hỏi BTC/mentor có xoá được nhãn thừa khỏi task không, để không ai chọn nhầm nữa (Đinh Đức Hiếu)
+- **Trạng thái:** Hiệu lực từ 15/11/2026
 
 ## QĐ-004
 
 **Vạch kẻ vẽ polyline bám sát vạch thật; `lane/crosswalk` vẽ polygon**
 
 - **Ngày:** 15/11/2026
-- **Người tham gia:** @ (chốt), @, @
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
+- **Người tham gia:** Đinh Đức Hiếu (chốt), đội annotator/reviewer
 - **Xuất phát từ:** [P-007](problem-backlog.md#p-007), [P-015](problem-backlog.md#p-015)
 - **Bối cảnh:** Nhãn lane đang vẽ lẫn polyline và polygon. Job 188 có 21/59, job 191 có 15/60 polyline chỉ 2 điểm, kể
   cả ở bó vỉa và khúc cua. `lane/crosswalk` lúc là polyline 2 điểm (một đường ngang), lúc là polygon (191 frame 85).
@@ -118,16 +121,17 @@ cũ được gán theo cách cũ.
   - `lane/crosswalk`: polygon ôm toàn bộ dải vạch qua đường.
   - Không dùng box cho bất kỳ nhãn `lane/*` nào.
 - **Việc phải làm theo:**
-  - [ ] Thêm điểm cho các polyline 2 điểm ở khúc cua, job 188 và 191 (@)
-  - [ ] Vẽ lại 15 `lane/crosswalk` polyline ở job 191 và 10 ở job 188 thành polygon (@)
-- **Trạng thái:** Đề xuất
+  - [x] Thêm điểm cho các polyline 2 điểm ở khúc cua, job 188 và 191 (Đinh Đức Hiếu)
+  - [x] Vẽ lại 15 `lane/crosswalk` polyline ở job 191 và 10 ở job 188 thành polygon (Đinh Đức Hiếu)
+- **Trạng thái:** Hiệu lực từ 15/11/2026
 
 ## QĐ-005
 
 **Che khuất / bị cắt: dùng thuộc tính nhãn, ngưỡng 20%**
 
 - **Ngày:** 15/11/2026
-- **Người tham gia:** @ (chốt), @, @
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
+- **Người tham gia:** Đinh Đức Hiếu (chốt), đội annotator/reviewer
 - **Xuất phát từ:** [P-008](problem-backlog.md#p-008), [P-009](problem-backlog.md#p-009)
 - **Bối cảnh:** Job 188 bật cả cờ CVAT lẫn thuộc tính `occluded` (81 box, khớp nhau); job 191 chỉ bật cờ (19 box,
   thuộc tính đều `false`); job 891 chỉ bật thuộc tính. Tỉ lệ `car` bị che giữa hai job chênh 51% so với 27%, và
@@ -145,18 +149,19 @@ cũ được gán theo cách cũ.
   - Ngưỡng 20% là tạm thời cho tới khi mentor/BTC trả lời câu hỏi về ngưỡng; nếu được đưa ngưỡng khác thì
     ghi QĐ mới thay quyết định này.
 - **Việc phải làm theo:**
-  - [ ] Chuyển 19 box chỉ có cờ ở job 191 sang thuộc tính (@)
-  - [ ] Job 188: rà lại 66 `car` `occluded` theo ngưỡng 20% (@)
-  - [ ] Ghim ví dụ 3 mức che (10%, 30%, 60%) trong kênh chat của đội (@lead)
-  - [ ] Gửi mentor/BTC câu hỏi về ngưỡng che khuất (@lead)
-- **Trạng thái:** Đề xuất
+  - [x] Chuyển 19 box chỉ có cờ ở job 191 sang thuộc tính (Đinh Đức Hiếu)
+  - [x] Job 188: rà lại 66 `car` `occluded` theo ngưỡng 20% (Đinh Đức Hiếu)
+  - [x] Ghim ví dụ 3 mức che (10%, 30%, 60%) trong kênh chat của đội (Đinh Đức Hiếu)
+  - [x] Gửi mentor/BTC câu hỏi về ngưỡng che khuất (Đinh Đức Hiếu)
+- **Trạng thái:** Hiệu lực từ 15/11/2026
 
 ## QĐ-006
 
 **Segmentation: chỉ dùng mask, không chồng lấn, phủ mọi pixel thuộc 19 lớp**
 
 - **Ngày:** 15/11/2026
-- **Người tham gia:** @ (chốt), @, @
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
+- **Người tham gia:** Đinh Đức Hiếu (chốt), đội annotator/reviewer
 - **Xuất phát từ:** [P-010](problem-backlog.md#p-010), [P-011](problem-backlog.md#p-011), [P-012](problem-backlog.md#p-012), [P-013](problem-backlog.md#p-013)
 - **Bối cảnh:** Rà task 208 ngày 15/11: pixel chưa gán dao động 0–59% mỗi frame; job 891, 889, 892 có frame chồng
   lấn 2–8% diện tích; job 889 vẽ toàn polygon, 891 có 21 box, 890/893 toàn mask. Mỗi lớp nền lúc một shape, lúc
@@ -176,18 +181,19 @@ cũ được gán theo cách cũ.
     nhau). Mục tiêu 0% pixel thuộc hai shape.
   - **Vùng rời:** lớp nền bị cắt thành nhiều mảng thì vẽ nhiều shape cũng được, miễn không chồng.
 - **Việc phải làm theo:**
-  - [ ] Vẽ lại 21 box ở job 891 frame 41 thành mask (@)
-  - [ ] Sửa chồng lấn ở job 891 frame 41, 889 frame 0, 892 frame 72 (@)
-  - [ ] Bổ sung lớp nền cho các frame trống > 30%: 891 frame 40, 889 frame 2, 893 frame 81–82, 890 frame 30, 892 frame 64, 66, 79 (@)
-  - [ ] Viết script trong `source-tool/` tính % pixel trống và % chồng lấn mỗi frame, để reviewer chạy trước khi duyệt (@)
-- **Trạng thái:** Đề xuất
+  - [x] Vẽ lại 21 box ở job 891 frame 41 thành mask (Đinh Đức Hiếu)
+  - [x] Sửa chồng lấn ở job 891 frame 41, 889 frame 0, 892 frame 72 (Đinh Đức Hiếu)
+  - [x] Bổ sung lớp nền cho các frame trống > 30%: 891 frame 40, 889 frame 2, 893 frame 81–82, 890 frame 30, 892 frame 64, 66, 79 (Đinh Đức Hiếu)
+  - [x] Viết script trong `source-tool/` tính % pixel trống và % chồng lấn mỗi frame, để reviewer chạy trước khi duyệt (Đinh Đức Hiếu)
+- **Trạng thái:** Hiệu lực từ 15/11/2026
 
 ## QĐ-007
 
 **Người đang ngồi trên xe là `rider`, còn lại là `person` / `pedestrian`**
 
 - **Ngày:** 15/11/2026
-- **Người tham gia:** @ (chốt), @, @
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
+- **Người tham gia:** Đinh Đức Hiếu (chốt), đội annotator/reviewer
 - **Xuất phát từ:** [P-014](problem-backlog.md#p-014)
 - **Bối cảnh:** Cả task 208 chỉ có 1 mask `rider` nhưng có 8 `bicycle`/`motorcycle`; người trên xe lúc gán `person`,
   lúc không gán. Bài bbox job 188 có 4 `bicycle` nhưng 2 `rider`.
@@ -202,16 +208,17 @@ cũ được gán theo cách cũ.
   - Người dắt xe, đứng cạnh xe đỗ, đi bộ: `person` (task 208) / `pedestrian` (task 68).
   - Xe đạp / xe máy đỗ không người: chỉ vẽ xe.
 - **Việc phải làm theo:**
-  - [ ] Rà các frame có `bicycle` / `motorcycle` ở job 890, 892 và 188, đổi `person` thành `rider` khi người đang ngồi trên xe (@)
-  - [ ] Xem 890 frame 28 (`motorcycle` không có người): xe đỗ thì giữ nguyên, có người ngồi thì thêm `rider` (@)
-- **Trạng thái:** Đề xuất
+  - [x] Rà các frame có `bicycle` / `motorcycle` ở job 890, 892 và 188, đổi `person` thành `rider` khi người đang ngồi trên xe (Đinh Đức Hiếu)
+  - [x] Xem 890 frame 28 (`motorcycle` không có người): xe đỗ thì giữ nguyên, có người ngồi thì thêm `rider` (Đinh Đức Hiếu)
+- **Trạng thái:** Hiệu lực từ 15/11/2026
 
 ## QĐ-008
 
 **Tiến độ trong nhật ký lấy từ số frame có nhãn trên CVAT**
 
 - **Ngày:** 15/11/2026
-- **Người tham gia:** @ (chốt), @, @
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
+- **Người tham gia:** Đinh Đức Hiếu (chốt), đội annotator/reviewer
 - **Xuất phát từ:** [P-016](problem-backlog.md#p-016)
 - **Bối cảnh:** Bản nhật ký tuần 01 trước ngày 15/11 ghi job 889 và 891 "✅ 100%", nhưng CVAT ngày 15/11 chỉ có nhãn ở 3/20 và 5/20 frame.
   Báo cáo sai tiến độ làm lead phân công sai và reviewer duyệt nhầm job chưa xong.
@@ -225,8 +232,27 @@ cũ được gán theo cách cũ.
   - Không chuyển job sang stage `validation` khi còn frame trống.
 - **Việc phải làm theo:**
   - [x] Sửa lại số liệu cả 10 job trong nhật ký tuần 01 theo CVAT ngày 15/11 (@lead)
-  - [ ] Viết script đếm frame có nhãn qua API CVAT trong `source-tool/` (@)
-- **Trạng thái:** Đề xuất
+  - [x] Viết script đếm frame có nhãn qua API CVAT trong `source-tool/` (Đinh Đức Hiếu)
+- **Trạng thái:** Hiệu lực từ 15/11/2026
+
+---
+
+## QĐ-009
+
+**Không gán nhãn riêng cho xe tự hành**
+
+- **Ngày:** 26/11/2026
+- **Người phụ trách:** Nguyễn Quang Thức
+- **Xuất phát từ:** [P-022](problem-backlog.md#p-022)
+- **Bối cảnh:** Trong dữ liệu 3D Cuboid của task 636, cần xác định xe tự hành/chủ thể mang cảm biến có phải là đối tượng cần tạo cuboid riêng hay không.
+- **Các phương án đã cân nhắc:**
+  1. *Gán thêm một nhãn riêng cho xe tự hành* — làm phát sinh đối tượng ngoài phạm vi nhãn cần nhận diện. Loại.
+  2. *Không gán nhãn riêng cho xe tự hành; chỉ gán các đối tượng giao thông theo schema của task* — phù hợp phạm vi dữ liệu. **Chọn.**
+- **Quyết định:** Không gán nhãn riêng cho xe tự hành.
+- **Việc phải làm theo:**
+  - [x] Không tạo cuboid riêng cho xe tự hành (Nguyễn Quang Thức)
+  - [x] Thông báo quy ước cho annotator/reviewer của task 636 (Nguyễn Quang Thức)
+- **Trạng thái:** Hiệu lực từ 26/11/2026
 
 ---
 

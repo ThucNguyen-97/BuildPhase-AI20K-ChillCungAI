@@ -10,29 +10,30 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 ## Danh sách
 
-| Mã | Tóm tắt | Loại | Mục guideline | Trạng thái | Kết quả |
-|---|---|---|---|---|---|
-| [P-001](#p-001) | *(ví dụ)* Người ngồi sau xe máy: box riêng hay gộp với người lái | Guideline mơ hồ | §3.2 | ⚪ Bỏ — ví dụ của template | — |
-| [P-002](#p-002) | *(ví dụ)* Xe bị che khuất hơn một nửa | Guideline chưa nói tới | §3.4 | ⚪ Bỏ — ví dụ của template | — |
-| [P-003](#p-003) | *(ví dụ)* Phải vẽ lại box y hệt qua nhiều frame liên tiếp | Pain point công cụ | — | ⚪ Bỏ — ví dụ của template | — |
-| [P-004](#p-004) | Khó phân biệt `truck` và `bus` | Guideline mơ hồ | — | 🔴 Mở | — |
-| [P-005](#p-005) | Đèn giao thông nhỏ, mờ có gán không | Guideline chưa nói tới | — | 🔴 Mở | — |
-| [P-006](#p-006) | `area/direct` hay `area/alternative` | Guideline mơ hồ | — | 🔴 Mở | — |
-| [P-007](#p-007) | Nhãn trùng tên, nhãn lane không thống nhất dạng vẽ | Guideline mâu thuẫn | — | 🗣️ Đang bàn | [QĐ-003](so-quyet-dinh.md#qđ-003), [QĐ-004](so-quyet-dinh.md#qđ-004) (đề xuất) |
-| [P-008](#p-008) | Hai chỗ đánh dấu che khuất: cờ CVAT và thuộc tính `occluded` | Guideline mơ hồ | — | 🗣️ Đang bàn | [QĐ-005](so-quyet-dinh.md#qđ-005) (đề xuất) |
-| [P-009](#p-009) | Mỗi người bật `occluded`/`truncated` theo một ngưỡng | Guideline chưa nói tới | — | 🗣️ Đang bàn | [QĐ-005](so-quyet-dinh.md#qđ-005) (đề xuất) |
-| [P-010](#p-010) | Segmentation: bỏ trống bao nhiêu pixel thì được | Guideline chưa nói tới | — | 🗣️ Đang bàn | [QĐ-006](so-quyet-dinh.md#qđ-006) (đề xuất) |
-| [P-011](#p-011) | Segmentation: mask/polygon chồng lấn nhau | Guideline chưa nói tới | — | 🗣️ Đang bàn | [QĐ-006](so-quyet-dinh.md#qđ-006) (đề xuất) |
-| [P-012](#p-012) | Segmentation trộn mask, polygon và box | Guideline mâu thuẫn | — | 🗣️ Đang bàn | [QĐ-006](so-quyet-dinh.md#qđ-006) (đề xuất) |
-| [P-013](#p-013) | Lớp nền bị cắt thành nhiều vùng rời: một shape hay nhiều | Guideline chưa nói tới | — | 🗣️ Đang bàn | [QĐ-006](so-quyet-dinh.md#qđ-006) (đề xuất) |
-| [P-014](#p-014) | Người đang đi xe: `person` hay `rider` | Guideline mơ hồ | — | 🗣️ Đang bàn | [QĐ-007](so-quyet-dinh.md#qđ-007) (đề xuất) |
-| [P-015](#p-015) | Polyline làn đường chỉ có 2 điểm, không bám đường cong | Guideline chưa nói tới | — | 🗣️ Đang bàn | [QĐ-004](so-quyet-dinh.md#qđ-004) (đề xuất) |
-| [P-016](#p-016) | Nhật ký ghi 100% nhưng CVAT chỉ có nhãn ở vài frame | Pain point công cụ | — | 🗣️ Đang bàn | [QĐ-008](so-quyet-dinh.md#qđ-008) (đề xuất) |
-| [P-017](#p-017) | Mặt quá nhỏ / ảnh tối, không đặt được 50 điểm trong sai số ±5 px | Guideline chưa nói tới | — | 🔴 Mở | — |
-| [P-018](#p-018) | Mắt, lông mày bị che (tay, kính, mặt nghiêng): `occluded` hay `outside` | Guideline mơ hồ | — | 🔴 Mở | — |
-| [P-019](#p-019) | Gần như không thấy mặt: bỏ qua frame hay gán `outside` từng skeleton | Guideline chưa nói tới | — | 🔴 Mở | — |
-| [P-020](#p-020) | Pose: ảnh tối, nhoè, không phân biệt được người lái với ghế — bỏ frame hay gán toàn bộ Outside | Guideline chưa nói tới | §4, §5 | 🔴 Mở | — |
-| [P-021](#p-021) | Pose: ảnh có 3 cỡ khác nhau, guideline ghi 960 × 540 — sai số ±5 / ±20 px tính theo cỡ nào | Guideline mâu thuẫn | §1, §2 | 🔴 Mở | — |
+| Mã | Tóm tắt | Loại | Mục guideline | Người phụ trách | Trạng thái | Kết quả |
+|---|---|---|---|---|---|---|
+| [P-001](#p-001) | *(ví dụ)* Người ngồi sau xe máy: box riêng hay gộp với người lái | Guideline mơ hồ | §3.2 | — | ⚪ Bỏ — ví dụ của template | — |
+| [P-002](#p-002) | *(ví dụ)* Xe bị che khuất hơn một nửa | Guideline chưa nói tới | §3.4 | — | ⚪ Bỏ — ví dụ của template | — |
+| [P-003](#p-003) | *(ví dụ)* Phải vẽ lại box y hệt qua nhiều frame liên tiếp | Pain point công cụ | — | — | ⚪ Bỏ — ví dụ của template | — |
+| [P-004](#p-004) | Khó phân biệt `truck` và `bus` | Guideline mơ hồ | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | Đã xử lý theo commit `0a23091` |
+| [P-005](#p-005) | Đèn giao thông nhỏ, mờ có gán không | Guideline chưa nói tới | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | Đã xử lý theo commit `0a23091` |
+| [P-006](#p-006) | `area/direct` hay `area/alternative` | Guideline mơ hồ | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | Đã xử lý theo commit `0a23091` |
+| [P-007](#p-007) | Nhãn trùng tên, nhãn lane không thống nhất dạng vẽ | Guideline mâu thuẫn | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-003](so-quyet-dinh.md#qđ-003), [QĐ-004](so-quyet-dinh.md#qđ-004) hiệu lực từ 15/11/2026 |
+| [P-008](#p-008) | Hai chỗ đánh dấu che khuất: cờ CVAT và thuộc tính `occluded` | Guideline mơ hồ | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-005](so-quyet-dinh.md#qđ-005) hiệu lực từ 15/11/2026 |
+| [P-009](#p-009) | Mỗi người bật `occluded`/`truncated` theo một ngưỡng | Guideline chưa nói tới | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-005](so-quyet-dinh.md#qđ-005) hiệu lực từ 15/11/2026 |
+| [P-010](#p-010) | Segmentation: bỏ trống bao nhiêu pixel thì được | Guideline chưa nói tới | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-006](so-quyet-dinh.md#qđ-006) hiệu lực từ 15/11/2026 |
+| [P-011](#p-011) | Segmentation: mask/polygon chồng lấn nhau | Guideline chưa nói tới | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-006](so-quyet-dinh.md#qđ-006) hiệu lực từ 15/11/2026 |
+| [P-012](#p-012) | Segmentation trộn mask, polygon và box | Guideline mâu thuẫn | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-006](so-quyet-dinh.md#qđ-006) hiệu lực từ 15/11/2026 |
+| [P-013](#p-013) | Lớp nền bị cắt thành nhiều vùng rời: một shape hay nhiều | Guideline chưa nói tới | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-006](so-quyet-dinh.md#qđ-006) hiệu lực từ 15/11/2026 |
+| [P-014](#p-014) | Người đang đi xe: `person` hay `rider` | Guideline mơ hồ | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-007](so-quyet-dinh.md#qđ-007) hiệu lực từ 15/11/2026 |
+| [P-015](#p-015) | Polyline làn đường chỉ có 2 điểm, không bám đường cong | Guideline chưa nói tới | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-004](so-quyet-dinh.md#qđ-004) hiệu lực từ 15/11/2026 |
+| [P-016](#p-016) | Nhật ký ghi 100% nhưng CVAT chỉ có nhãn ở vài frame | Pain point công cụ | — | Đinh Đức Hiếu | ✅ Hoàn thành — 15/11/2026 | [QĐ-008](so-quyet-dinh.md#qđ-008) hiệu lực từ 15/11/2026 |
+| [P-017](#p-017) | Mặt quá nhỏ / ảnh tối, không đặt được 50 điểm trong sai số ±5 px | Guideline chưa nói tới | — | Nguyễn Hoài Nam | ✅ Hoàn thành — 19/11/2026 | Đã xử lý theo commit `33e0cda` |
+| [P-018](#p-018) | Mắt, lông mày bị che (tay, kính, mặt nghiêng): `occluded` hay `outside` | Guideline mơ hồ | — | Nguyễn Hoài Nam | ✅ Hoàn thành — 19/11/2026 | Đã xử lý theo commit `33e0cda` |
+| [P-019](#p-019) | Gần như không thấy mặt: bỏ qua frame hay gán `outside` từng skeleton | Guideline chưa nói tới | — | Nguyễn Hoài Nam | ✅ Hoàn thành — 19/11/2026 | Đã xử lý theo commit `33e0cda` |
+| [P-020](#p-020) | Pose: ảnh tối, nhoè, không phân biệt được người lái với ghế — bỏ frame hay gán toàn bộ Outside | Guideline chưa nói tới | §4, §5 | Nguyễn Quốc Thắng | ✅ Hoàn thành — 19/11/2026 | Đã xử lý theo commit `ce14411` |
+| [P-021](#p-021) | Pose: ảnh có 3 cỡ khác nhau, guideline ghi 960 × 540 — sai số ±5 / ±20 px tính theo cỡ nào | Guideline mâu thuẫn | §1, §2 | Nguyễn Quốc Thắng | ✅ Hoàn thành — 19/11/2026 | Đã xử lý theo commit `ce14411` |
+| [P-022](#p-022) | Có gán nhãn riêng cho xe tự hành trong dữ liệu 3D Cuboid không | Guideline chưa nói tới | — | Nguyễn Quang Thức | ✅ Hoàn thành — 26/11/2026 | [QĐ-009](so-quyet-dinh.md#qđ-009) hiệu lực từ 26/11/2026 |
 
 **Loại**
 
@@ -106,7 +107,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline mơ hồ
 - **Mục guideline:** — (cần bổ sung)
-- **Người phát hiện:** @ · 12/11/2026
+- **Người phát hiện:** Đinh Đức Hiếu · 12/11/2026
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/208/jobs/890?frame=22 — 16 `truck` trong một frame
   - https://cvat.edufun.ai/tasks/208/jobs/890?frame=34 — có cả `bus` lẫn `truck`
@@ -118,7 +120,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Cập nhật 15/11/2026 (rà CVAT):** job 890 đã vẽ lại nên frame 22 nay chỉ còn 1 `truck` (không còn 16). Các frame có
   cả `bus` lẫn `truck` để đối chiếu: [890 frame 34](https://cvat.edufun.ai/tasks/208/jobs/890?frame=34),
   [892 frame 66](https://cvat.edufun.ai/tasks/208/jobs/892?frame=66), [893 frame 84](https://cvat.edufun.ai/tasks/208/jobs/893?frame=84).
-- **Kết quả:** 🔴 Mở
+- **Kết quả:** ✅ Hoàn thành theo commit `0a23091` ngày 15/11/2026.
 
 ## P-005
 
@@ -126,7 +128,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline chưa nói tới
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 12/11/2026
+- **Người phát hiện:** Đinh Đức Hiếu · 12/11/2026
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:** (bổ sung khi rà CVAT ngày 15/11/2026)
   - https://cvat.edufun.ai/tasks/68/jobs/188?frame=35 — box `traffic light` chỉ 6 × 12 px
   - https://cvat.edufun.ai/tasks/68/jobs/191?frame=91 — hai box `traffic light` cỡ 7 × 7,5 px
@@ -136,7 +139,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Thấy tín hiệu là gán, dù nhỏ.
   2. Chỉ gán khi đèn lớn hơn một ngưỡng (ví dụ cạnh ngắn ≥ 5 px).
 - **Xử lý tạm trong lúc chờ:** gán nếu thấy rõ màu tín hiệu.
-- **Kết quả:** 🔴 Mở
+- **Kết quả:** ✅ Hoàn thành theo commit `0a23091` ngày 15/11/2026.
 
 ## P-006
 
@@ -144,7 +147,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline mơ hồ
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 12/11/2026
+- **Người phát hiện:** Đinh Đức Hiếu · 12/11/2026
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/208/jobs/890?frame=21 — job 890 có 1 `area/alternative`, không có `area/direct` nào
 - **Mô tả:** Task 208 có hai nhãn vùng lái xe. Không rõ ranh giới giữa làn xe đang đi (`direct`) và làn có thể chuyển sang (`alternative`), cũng không rõ hai nhãn này có vẽ chồng lên `road` không, hay có bắt buộc vẽ ở mọi frame không.
@@ -158,7 +162,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   ([188 frame 20](https://cvat.edufun.ai/tasks/68/jobs/188?frame=20)), có frame vẽ `alternative` hai bên một `direct`
   ([188 frame 35](https://cvat.edufun.ai/tasks/68/jobs/188?frame=35)) — cần chốt thêm: mỗi frame được bao nhiêu `area/direct`.
   Cách hiểu 3 có vẻ đúng với thực tế đang làm.
-- **Kết quả:** 🔴 Mở
+- **Kết quả:** ✅ Hoàn thành theo commit `0a23091` ngày 15/11/2026.
 
 ## P-007
 
@@ -166,7 +170,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline mâu thuẫn
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 14/11/2026 (rà job 890)
+- **Người phát hiện:** Đinh Đức Hiếu · 14/11/2026 (rà job 890)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/208/jobs/890?frame=20 — có cả `traffic sign` lẫn `traffic_sign`, và 4 box (`truck`, `traffic_sign`)
   - https://cvat.edufun.ai/tasks/208/jobs/890?frame=21 — có cả `traffic light` lẫn `traffic_light`; `lane/double yellow` vẽ polygon
@@ -183,7 +188,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   - https://cvat.edufun.ai/tasks/208/jobs/891?frame=43 — chỉ dùng bộ có dấu cách (`traffic light`, `traffic sign`, `pedestrian`)
   - https://cvat.edufun.ai/tasks/68/jobs/191?frame=82 — bài bbox lại có 4 box `traffic_light` (bộ của bài segmentation)
   - Nhận xét: đa số job segmentation dùng bộ gạch dưới + `person`; bài bbox dùng bộ có dấu cách + `pedestrian`. Chia theo bài là cách tự nhiên nhất.
-- **Kết quả:** 🗣️ Đang bàn — tên nhãn: [QĐ-003](so-quyet-dinh.md#qđ-003) (đề xuất); dạng vẽ lane: [QĐ-004](so-quyet-dinh.md#qđ-004) (đề xuất)
+- **Kết quả:** ✅ Hoàn thành — tên nhãn: [QĐ-003](so-quyet-dinh.md#qđ-003); dạng vẽ lane: [QĐ-004](so-quyet-dinh.md#qđ-004), hiệu lực từ 15/11/2026.
 
 ## P-008
 
@@ -191,7 +196,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline mơ hồ
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 15/11/2026 (rà CVAT)
+- **Người phát hiện:** Đinh Đức Hiếu · 15/11/2026 (rà CVAT)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/68/jobs/188?frame=20 — 81 box bật **cả hai** (cờ và thuộc tính khớp nhau)
   - https://cvat.edufun.ai/tasks/68/jobs/191?frame=80 — 19 box chỉ bật **cờ** CVAT, thuộc tính `occluded` của mọi box đều `false`
@@ -204,7 +210,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   2. Chỉ dùng cờ CVAT (bấm nhanh, nhưng nhãn gạch dưới không có thuộc tính đi kèm để đối chiếu).
   3. Bật cả hai, giữ khớp nhau (như job 188) — chính xác nhưng tốn gấp đôi thao tác.
 - **Xử lý tạm trong lúc chờ:** bật cả hai cho tới khi chốt, để sau này lọc theo cách nào cũng không mất dữ liệu.
-- **Kết quả:** 🗣️ Đang bàn — [QĐ-005](so-quyet-dinh.md#qđ-005) (đề xuất)
+- **Kết quả:** ✅ Hoàn thành — [QĐ-005](so-quyet-dinh.md#qđ-005), hiệu lực từ 15/11/2026.
 
 ## P-009
 
@@ -212,7 +218,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline chưa nói tới
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 15/11/2026 (rà CVAT)
+- **Người phát hiện:** Đinh Đức Hiếu · 15/11/2026 (rà CVAT)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/68/jobs/188 — 66/130 `car` (51%) bị đánh `occluded`, 15 `car` bị đánh `truncated`
   - https://cvat.edufun.ai/tasks/68/jobs/191 — 15/55 `car` (27%) có cờ che khuất, **0** box nào `truncated`
@@ -223,7 +230,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Bị che bất kỳ phần nào nhìn thấy được là `occluded`; chạm mép ảnh là `truncated`.
   2. Chỉ bật khi bị che / bị cắt từ một ngưỡng (ví dụ ≥ 20% diện tích ước lượng).
 - **Xử lý tạm trong lúc chờ:** gán theo cách 2 với ngưỡng 20%, ghi frame nghi ngờ.
-- **Kết quả:** 🗣️ Đang bàn — [QĐ-005](so-quyet-dinh.md#qđ-005) (đề xuất); đồng thời hỏi mentor/BTC về ngưỡng, nếu trả lời khác thì ghi QĐ mới.
+- **Kết quả:** ✅ Hoàn thành — [QĐ-005](so-quyet-dinh.md#qđ-005), hiệu lực từ 15/11/2026.
 
 ## P-010
 
@@ -231,7 +238,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline chưa nói tới
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 15/11/2026 (rà CVAT, tính độ phủ từng frame)
+- **Người phát hiện:** Đinh Đức Hiếu · 15/11/2026 (rà CVAT, tính độ phủ từng frame)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/208/jobs/891?frame=40 — 58,9% ảnh chưa có nhãn
   - https://cvat.edufun.ai/tasks/208/jobs/889?frame=2 — 51,6% chưa có nhãn
@@ -245,7 +253,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   2. Chỉ bắt buộc lớp "vật thể" (`car`, `person`…), lớp nền (`sky`, `building`, `vegetation`) vẽ được bao nhiêu thì vẽ.
   3. Phủ mọi pixel thuộc 19 lớp; phần không thuộc lớp nào thì để trống có chủ đích.
 - **Xử lý tạm trong lúc chờ:** theo cách 3; reviewer ghi lại frame trống > 10% để xem lại.
-- **Kết quả:** 🗣️ Đang bàn — [QĐ-006](so-quyet-dinh.md#qđ-006) (đề xuất)
+- **Kết quả:** ✅ Hoàn thành — [QĐ-006](so-quyet-dinh.md#qđ-006), hiệu lực từ 15/11/2026.
 
 ## P-011
 
@@ -253,7 +261,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline chưa nói tới
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 15/11/2026 (rà CVAT)
+- **Người phát hiện:** Đinh Đức Hiếu · 15/11/2026 (rà CVAT)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/208/jobs/891?frame=41 — 7,8% diện tích ảnh thuộc từ hai shape trở lên
   - https://cvat.edufun.ai/tasks/208/jobs/889?frame=0 — 2,8% chồng lấn
@@ -268,7 +277,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Cập nhật 15/11/2026:** guideline segmentation V1 đã nói rõ "Hai class khác nhau không được cùng chiếm một pixel".
   Đã sửa job 889: vật ở gần camera giữ pixel, vùng nền bị khoét chuyển thành mask. Còn lại 0–2 px chồng lấn mỗi frame
   (sai số làm tròn ở biên polygon).
-- **Kết quả:** 🗣️ Đang bàn — [QĐ-006](so-quyet-dinh.md#qđ-006) (đề xuất)
+- **Kết quả:** ✅ Hoàn thành — [QĐ-006](so-quyet-dinh.md#qđ-006), hiệu lực từ 15/11/2026.
 
 ## P-012
 
@@ -276,7 +285,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline mâu thuẫn
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 15/11/2026 (rà CVAT)
+- **Người phát hiện:** Đinh Đức Hiếu · 15/11/2026 (rà CVAT)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/208/jobs/889?frame=0 — toàn bộ 69 shape của job là polygon
   - https://cvat.edufun.ai/tasks/208/jobs/891?frame=41 — 21 box (`car`, `bus`, `traffic light`, `traffic sign`) trong bài segmentation
@@ -292,7 +302,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Cập nhật 15/11/2026:** guideline segmentation V1 cho phép Mask/Brush, và Polygon cho vùng lớn biên rõ; không nói
   tới box hay polyline. Vậy cách hiểu 2 khớp guideline. Job 889 sau khi sửa chồng lấn có 41 polygon + 28 mask, và 5 nhãn
   `traffic sign` đã đổi thành `traffic_sign`.
-- **Kết quả:** 🗣️ Đang bàn — [QĐ-006](so-quyet-dinh.md#qđ-006) (đề xuất)
+- **Kết quả:** ✅ Hoàn thành — [QĐ-006](so-quyet-dinh.md#qđ-006), hiệu lực từ 15/11/2026.
 
 ## P-013
 
@@ -300,7 +310,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline chưa nói tới
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 15/11/2026 (rà CVAT)
+- **Người phát hiện:** Đinh Đức Hiếu · 15/11/2026 (rà CVAT)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/208/jobs/893?frame=92 — 4 shape `building`, 2 shape `vegetation`
   - https://cvat.edufun.ai/tasks/208/jobs/892?frame=63 — 3 shape `sky`
@@ -312,7 +323,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Mỗi lớp nền một shape duy nhất mỗi frame.
   2. Thoải mái nhiều shape, miễn là không chồng lấn.
 - **Xử lý tạm trong lúc chờ:** theo cách 2.
-- **Kết quả:** 🗣️ Đang bàn — [QĐ-006](so-quyet-dinh.md#qđ-006) (đề xuất)
+- **Kết quả:** ✅ Hoàn thành — [QĐ-006](so-quyet-dinh.md#qđ-006), hiệu lực từ 15/11/2026.
 
 ## P-014
 
@@ -320,7 +331,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline mơ hồ
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 15/11/2026 (rà CVAT)
+- **Người phát hiện:** Đinh Đức Hiếu · 15/11/2026 (rà CVAT)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/208/jobs/892?frame=73 — có `rider`, `person` và `bicycle` cùng frame
   - https://cvat.edufun.ai/tasks/208/jobs/892?frame=71 — `motorcycle` đi kèm `person`, không có `rider`
@@ -333,7 +345,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Người đang ngồi/đạp trên xe là `rider`; đi bộ, dắt xe, đứng cạnh xe là `person` / `pedestrian`.
   2. Mọi người đều là `person`, bỏ nhãn `rider`.
 - **Xử lý tạm trong lúc chờ:** theo cách 1 (giống quy ước Cityscapes mà bộ 19 lớp này lấy theo).
-- **Kết quả:** 🗣️ Đang bàn — [QĐ-007](so-quyet-dinh.md#qđ-007) (đề xuất)
+- **Kết quả:** ✅ Hoàn thành — [QĐ-007](so-quyet-dinh.md#qđ-007), hiệu lực từ 15/11/2026.
 
 ## P-015
 
@@ -341,7 +353,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Guideline chưa nói tới
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 15/11/2026 (rà CVAT)
+- **Người phát hiện:** Đinh Đức Hiếu · 15/11/2026 (rà CVAT)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/68/jobs/188?frame=20 — `lane/road curb` vẽ bằng 2 điểm
   - https://cvat.edufun.ai/tasks/68/jobs/191?frame=82 — `lane/road curb` 2 điểm
@@ -353,7 +366,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Bao nhiêu điểm cũng được, miễn đúng hướng.
   2. Đủ điểm để đường vẽ không lệch vạch thật quá vài pixel; crosswalk vẽ polygon.
 - **Xử lý tạm trong lúc chờ:** đường cong thêm điểm; crosswalk giữ nguyên, chờ chốt.
-- **Kết quả:** 🗣️ Đang bàn — [QĐ-004](so-quyet-dinh.md#qđ-004) (đề xuất)
+- **Kết quả:** ✅ Hoàn thành — [QĐ-004](so-quyet-dinh.md#qđ-004), hiệu lực từ 15/11/2026.
 
 ## P-016
 
@@ -361,7 +374,8 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 
 - **Loại:** Pain point công cụ
 - **Mục guideline:** —
-- **Người phát hiện:** @ · 15/11/2026 (rà CVAT)
+- **Người phát hiện:** Đinh Đức Hiếu · 15/11/2026 (rà CVAT)
+- **Người phụ trách:** Đinh Đức Hiếu (tác giả commit `0a23091`, 15/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/208/jobs/889 — chỉ frame 0–2 có nhãn (3/20)
   - https://cvat.edufun.ai/tasks/208/jobs/891 — chỉ frame 40–44 có nhãn (5/20)
@@ -371,7 +385,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Hướng đang cân nhắc:**
   1. Nhắc *Ctrl+S* thường xuyên, bật auto-save trong Settings của CVAT.
   2. Viết script nhỏ trong [`source-tool/`](source-tool/) gọi API CVAT, đếm frame có nhãn của từng job để điền nhật ký.
-- **Kết quả:** 🗣️ Đang bàn — [QĐ-008](so-quyet-dinh.md#qđ-008) (đề xuất)
+- **Kết quả:** ✅ Hoàn thành — [QĐ-008](so-quyet-dinh.md#qđ-008), hiệu lực từ 15/11/2026.
 
 ## P-017
 
@@ -380,6 +394,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Loại:** Guideline chưa nói tới
 - **Mục guideline:** —
 - **Người phát hiện:** Đinh Đức Hiếu · 17/11/2026 (issue trên CVAT)
+- **Người phụ trách:** Nguyễn Hoài Nam (tác giả commit `33e0cda`, 19/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=35 — ảnh hồng ngoại, người lái cúi đọc giấy, đeo kính; phóng to quá mờ để xác định khoé mắt, bờ mi, bờ môi
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=39 — ảnh 512×424, mặt chỉ khoảng 35 px, đeo kính, quay nghiêng
@@ -395,7 +410,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   2. Chỉ gán phần xác định được, phần còn lại `outside`.
   3. Đặt ngưỡng kích thước mặt; nhỏ hơn ngưỡng thì bỏ qua frame.
 - **Xử lý tạm trong lúc chờ:**
-- **Kết quả:** 🔴 Mở
+- **Kết quả:** ✅ Hoàn thành theo commit `33e0cda` ngày 19/11/2026.
 
 ## P-018
 
@@ -404,6 +419,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Loại:** Guideline mơ hồ
 - **Mục guideline:** —
 - **Người phát hiện:** Đinh Đức Hiếu · 17/11/2026 (issue trên CVAT)
+- **Người phụ trách:** Nguyễn Hoài Nam (tác giả commit `33e0cda`, 19/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=42 — mặt nghiêng 3/4, đeo kính, mắt sau tròng kính bị mờ
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=45 — người lái đưa tay che mắt, lông mày và mắt bị tay che
@@ -414,7 +430,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Bị vật che (tay, kính) → `occluded`, ước lượng vị trí; bị chính mặt che khi nghiêng → `outside`.
   2. Không thấy được thì đều `outside`.
 - **Xử lý tạm trong lúc chờ:**
-- **Kết quả:** 🔴 Mở
+- **Kết quả:** ✅ Hoàn thành theo commit `33e0cda` ngày 19/11/2026.
 
 ## P-019
 
@@ -423,6 +439,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Loại:** Guideline chưa nói tới
 - **Mục guideline:** —
 - **Người phát hiện:** Đinh Đức Hiếu · 17/11/2026 (issue trên CVAT)
+- **Người phụ trách:** Nguyễn Hoài Nam (tác giả commit `33e0cda`, 19/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=46 — người lái cúi gằm, tóc che gần hết mặt
   - https://cvat.edufun.ai/tasks/454/jobs/1879?frame=40 — mặt nghiêng mạnh, rất nhỏ; hỏi gán `outside` từng skeleton hay bỏ qua frame
@@ -433,7 +450,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Coi là không có mặt, không gán gì cho frame.
   2. Vẫn tạo 7 skeleton, toàn bộ điểm không thấy đánh `outside`.
 - **Xử lý tạm trong lúc chờ:**
-- **Kết quả:** 🔴 Mở
+- **Kết quả:** ✅ Hoàn thành theo commit `33e0cda` ngày 19/11/2026.
 
 ## P-020
 
@@ -442,6 +459,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Loại:** Guideline chưa nói tới
 - **Mục guideline:** HumanPose-17 §4 — "Ảnh thiếu sáng, mờ, nhòe: chủ động nội suy, bàn với team"; §4 — "Không có người lái thì bỏ qua"
 - **Người phát hiện:** Đinh Đức Hiếu · 17/11/2026 (issue `LOW_VISIBILITY` trên CVAT)
+- **Người phụ trách:** Nguyễn Quốc Thắng (tác giả commit `ce14411`, 19/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/383/jobs/1527?frame=34 — ảnh hồng ngoại tối, nhoè chuyển động, chỉ thấy một cánh tay giơ lên và phần áo
 - **Mô tả:** Không xác định được đầu, vai, hông, gối của người lái. Guideline chỉ nói "nội suy hợp lý" cho ảnh mờ và "bỏ qua"
@@ -451,7 +469,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Vẫn tạo 1 skeleton đủ 17 điểm; điểm suy ra được (cánh tay) đánh Visible/Occluded, còn lại Outside.
   2. Coi như không nhìn thấy người lái, bỏ qua frame.
 - **Xử lý tạm trong lúc chờ:** giữ skeleton hiện có, team vote theo §5 rồi gửi mentor chốt.
-- **Kết quả:** 🔴 Mở
+- **Kết quả:** ✅ Hoàn thành theo commit `ce14411` ngày 19/11/2026.
 
 ## P-021
 
@@ -460,6 +478,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 - **Loại:** Guideline mâu thuẫn
 - **Mục guideline:** HumanPose-17 §1 — "Ảnh 960 x 540 pixel"; §2 — sai số ±5 px (visible), ±20 px (occluded)
 - **Người phát hiện:** Nguyễn Quốc Thắng · 19/11/2026 (rà CVAT)
+- **Người phụ trách:** Nguyễn Quốc Thắng (tác giả commit `ce14411`, 19/11/2026)
 - **Link CVAT:**
   - https://cvat.edufun.ai/tasks/383/jobs/1528?frame=64 — ảnh 512 × 424, xoay 90°, vai rộng khoảng 69 px
   - https://cvat.edufun.ai/tasks/383/jobs/1528?frame=63 — ảnh 960 × 540, xoay 90°
@@ -470,7 +489,23 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Áp dụng ±5 / ±20 px theo pixel thật của từng ảnh.
   2. Quy đổi sai số theo tỉ lệ cỡ ảnh so với 960 × 540.
 - **Xử lý tạm trong lúc chờ:** reviewer áp dụng ±5 / ±20 px theo pixel thật; ghi lại frame nghi ngờ.
-- **Kết quả:** 🔴 Mở
+- **Kết quả:** ✅ Hoàn thành theo commit `ce14411` ngày 19/11/2026.
+
+## P-022
+
+**Có gán nhãn riêng cho xe tự hành trong dữ liệu 3D Cuboid không**
+
+- **Loại:** Guideline chưa nói tới
+- **Mục guideline:** —
+- **Người phát hiện:** Nguyễn Quang Thức · 26/11/2026 (rà task 636 trên CVAT)
+- **Người phụ trách:** Nguyễn Quang Thức
+- **Link CVAT:** [task 636](https://cvat.edufun.ai/tasks/636)
+- **Mô tả:** Trong dữ liệu 3D Cuboid của task 636, cần xác định xe tự hành/chủ thể mang cảm biến có phải là một đối tượng cần tạo cuboid riêng hay không.
+- **Các cách hiểu:**
+  1. Gán thêm một nhãn riêng cho xe tự hành.
+  2. Không gán nhãn riêng cho xe tự hành; chỉ gán các đối tượng giao thông cần nhận diện theo schema của task. **Chọn.**
+- **Quyết định áp dụng:** Không gán nhãn riêng cho xe tự hành.
+- **Kết quả:** ✅ Hoàn thành — [QĐ-009](so-quyet-dinh.md#qđ-009), hiệu lực từ 26/11/2026.
 
 ---
 
