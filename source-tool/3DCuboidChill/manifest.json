@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "3DCuboidChill",
+  "version": "0.8.0",
+  "description": "Trợ lý hiển thị tối giản cho thao tác 3D Cuboid trên CVAT.",
+  "icons": {
+    "128": "icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://cvat.edufun.ai/*",
+        "http://localhost:8080/*",
+        "http://127.0.0.1:8080/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage"]
+}

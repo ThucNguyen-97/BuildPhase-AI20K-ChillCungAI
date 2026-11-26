@@ -33,7 +33,7 @@ Thêm tool thì thêm một dòng vào bảng:
 
 | Tool | Giải quyết | Người viết | Trạng thái |
 |---|---|---|---|
-| *(chưa có)* |  |  |  |
+| [3DCuboidChill](3DCuboidChill/) | Hỗ trợ hiển thị và thao tác 3D Cuboid trên CVAT | Nguyễn Quang Thức | MVP |
 
 ## Mẫu README cho từng tool
 

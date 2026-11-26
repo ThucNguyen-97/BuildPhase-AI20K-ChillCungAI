@@ -1,0 +1,124 @@
+#three-d-cuboid-chill {
+  box-sizing: border-box;
+  width: 260px;
+  color: #262626;
+  background: #fff;
+  border: 0;
+  border-top: 1px solid #f0f0f0;
+  border-radius: 0;
+  box-shadow: none;
+  font: inherit;
+}
+
+#three-d-cuboid-chill.dcc-pending {
+  display: none;
+}
+
+#three-d-cuboid-chill.dcc-embedded {
+  position: static;
+  width: calc(100% - 16px);
+  margin: 10px 8px 8px;
+  padding: 0 10px;
+  background: #fafafa;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+#three-d-cuboid-chill .dcc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0 7px;
+  background: transparent;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#three-d-cuboid-chill .dcc-header strong {
+  color: #434343;
+  letter-spacing: 0.1px;
+}
+
+#three-d-cuboid-chill .dcc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#three-d-cuboid-chill .dcc-collapse {
+  min-width: 30px;
+  height: 24px;
+  padding: 0 7px;
+  color: #595959;
+  background: transparent;
+  border: 1px solid #d9d9d9;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+#three-d-cuboid-chill .dcc-collapse {
+  font-size: 18px;
+}
+
+#three-d-cuboid-chill .dcc-body {
+  display: grid;
+  gap: 7px;
+  padding: 2px 0 10px;
+}
+
+#three-d-cuboid-chill.dcc-embedded .dcc-header {
+  border-radius: 6px 6px 0 0;
+}
+
+#three-d-cuboid-chill.dcc-embedded .dcc-body {
+  padding: 10px;
+}
+
+#three-d-cuboid-chill .dcc-label {
+  color: #595959;
+  font-size: 13px;
+}
+
+#three-d-cuboid-chill .dcc-range-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+#three-d-cuboid-chill input[type="range"] {
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  border-radius: 999px;
+  background: #d9d9d9;
+  cursor: pointer;
+}
+
+#three-d-cuboid-chill input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  appearance: none;
+  background: #ffffff;
+  border: 2px solid #1677ff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+#three-d-cuboid-chill output {
+  min-width: 42px;
+  color: #1677ff;
+  font-size: 13px;
+  text-align: right;
+}
+
+#three-d-cuboid-chill.dcc-collapsed {
+  width: auto;
+}
+
+#three-d-cuboid-chill.dcc-collapsed .dcc-body {
+  display: none;
+}
