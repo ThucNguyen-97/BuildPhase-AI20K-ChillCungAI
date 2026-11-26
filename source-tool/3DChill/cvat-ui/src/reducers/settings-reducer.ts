@@ -62,6 +62,7 @@ const defaultState: SettingsState = {
         brightnessLevel: 100,
         pointCloudBrightness: 100,
         showPointCloudHeightColors: false,
+        showPointCloudCuboidColors: false,
         contrastLevel: 100,
         saturationLevel: 100,
     },
@@ -307,6 +308,15 @@ export default (state = defaultState, action: AnyAction): SettingsState => {
                 player: {
                     ...state.player,
                     showPointCloudHeightColors: action.payload.showPointCloudHeightColors,
+                },
+            };
+        }
+        case SettingsActionTypes.CHANGE_POINT_CLOUD_CUBOID_COLORS: {
+            return {
+                ...state,
+                player: {
+                    ...state.player,
+                    showPointCloudCuboidColors: action.payload.showPointCloudCuboidColors,
                 },
             };
         }

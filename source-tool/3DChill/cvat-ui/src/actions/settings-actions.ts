@@ -32,6 +32,7 @@ export enum SettingsActionTypes {
     CHANGE_SHOW_DISTANCE_OVERLAY = 'CHANGE_SHOW_DISTANCE_OVERLAY',
     CHANGE_DISTANCE_RING_COUNT = 'CHANGE_DISTANCE_RING_COUNT',
     CHANGE_POINT_CLOUD_HEIGHT_COLORS = 'CHANGE_POINT_CLOUD_HEIGHT_COLORS',
+    CHANGE_POINT_CLOUD_CUBOID_COLORS = 'CHANGE_POINT_CLOUD_CUBOID_COLORS',
     CHANGE_SHOW_UNLABELED_REGIONS = 'CHANGE_SHOW_UNLABELED_REGIONS',
     CHANGE_SHOW_GROUND_TRUTH = 'CHANGE_SHOW_GROUND_TRUTH',
     CHANGE_FRAME_STEP = 'CHANGE_FRAME_STEP',
@@ -154,6 +155,15 @@ export function changePointCloudHeightColors(showPointCloudHeightColors: boolean
         type: SettingsActionTypes.CHANGE_POINT_CLOUD_HEIGHT_COLORS,
         payload: {
             showPointCloudHeightColors,
+        },
+    };
+}
+
+export function changePointCloudCuboidColors(showPointCloudCuboidColors: boolean): AnyAction {
+    return {
+        type: SettingsActionTypes.CHANGE_POINT_CLOUD_CUBOID_COLORS,
+        payload: {
+            showPointCloudCuboidColors,
         },
     };
 }

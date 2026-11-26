@@ -25,6 +25,7 @@ export interface Canvas3dView {
     render(): void;
     setPointCloudBrightness(level: number): void;
     setPointCloudHeightColors(enabled: boolean): void;
+    setPointCloudCuboidColors(enabled: boolean): void;
     keyControls(keys: KeyboardEvent): void;
     focusObjectByClientId(clientID: number, animate?: boolean): void;
 }
@@ -137,6 +138,9 @@ export class Canvas3dViewImpl implements Canvas3dView, Listener {
     private readonly pointCloudHeightColorsUniform: { value: number };
     private readonly pointCloudHeightMinUniform: { value: number };
     private readonly pointCloudHeightMaxUniform: { value: number };
+    private readonly pointCloudCuboidColorsUniform: { value: number };
+    private pointCloudCuboidColorsEnabled: boolean;
+    private originalPointCloudColors: Float32Array | null;
     private distanceOverlay: THREE.Group | null;
     private distanceOverlayVisible: boolean;
     private distanceRingCount: number;
@@ -206,6 +210,9 @@ export class Canvas3dViewImpl implements Canvas3dView, Listener {
         this.pointCloudHeightColorsUniform = { value: 0 };
         this.pointCloudHeightMinUniform = { value: 0 };
         this.pointCloudHeightMaxUniform = { value: 1 };
+        this.pointCloudCuboidColorsUniform = { value: 0 };
+        this.pointCloudCuboidColorsEnabled = false;
+        this.originalPointCloudColors = null;
         this.distanceOverlay = null;
         this.distanceOverlayVisible = true;
         this.distanceRingCount = 5;
@@ -709,25 +716,88 @@ export class Canvas3dViewImpl implements Canvas3dView, Listener {
         this.render();
     }
 
+    public setPointCloudCuboidColors(enabled: boolean): void {
+        this.pointCloudCuboidColorsEnabled = enabled;
+        this.pointCloudCuboidColorsUniform.value = enabled ? 1 : 0;
+        this.updatePointCloudCuboidColors();
+        this.render();
+    }
+
+    private updatePointCloudCuboidColors(): void {
+        const cloud = this.pointClouds[ViewType.PERSPECTIVE];
+        const colorAttribute = cloud?.geometry.getAttribute('color') as THREE.BufferAttribute | undefined;
+        const positionAttribute = cloud?.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
+        if (!colorAttribute || !positionAttribute) return;
+
+        if (!this.originalPointCloudColors || this.originalPointCloudColors.length !== colorAttribute.array.length) {
+            this.originalPointCloudColors = new Float32Array(colorAttribute.array as ArrayLike<number>);
+        }
+
+        const mask = new Float32Array(positionAttribute.count);
+        const colors = colorAttribute.array as ArrayLike<number> & { [index: number]: number };
+        const localPoint = new THREE.Vector3();
+        const inverseRotation = new THREE.Euler();
+
+        for (let index = 0; index < positionAttribute.count; index++) {
+            const point = new THREE.Vector3(
+                positionAttribute.getX(index), positionAttribute.getY(index), positionAttribute.getZ(index),
+            );
+            let matchingColor: THREE.Color | null = null;
+
+            if (this.pointCloudCuboidColorsEnabled) {
+                for (const { data } of Object.values(this.drawnObjects)) {
+                    if (data.hidden || data.outside || data.points.length < 9) continue;
+                    const [x, y, z, rx, ry, rz, width, depth, height] = data.points;
+                    localPoint.copy(point).sub(new THREE.Vector3(x, y, z));
+                    inverseRotation.set(-rx, -ry, -rz, 'XYZ');
+                    localPoint.applyEuler(inverseRotation);
+                    if (
+                        Math.abs(localPoint.x) <= Math.abs(width) / 2 &&
+                        Math.abs(localPoint.y) <= Math.abs(depth) / 2 &&
+                        Math.abs(localPoint.z) <= Math.abs(height) / 2
+                    ) {
+                        matchingColor = new THREE.Color(data.labelColor);
+                        break;
+                    }
+                }
+            }
+
+            if (matchingColor) {
+                colors[index * 3] = matchingColor.r * 255;
+                colors[index * 3 + 1] = matchingColor.g * 255;
+                colors[index * 3 + 2] = matchingColor.b * 255;
+                mask[index] = 1;
+            } else {
+                colors[index * 3] = this.originalPointCloudColors[index * 3];
+                colors[index * 3 + 1] = this.originalPointCloudColors[index * 3 + 1];
+                colors[index * 3 + 2] = this.originalPointCloudColors[index * 3 + 2];
+            }
+        }
+
+        colorAttribute.needsUpdate = true;
+        cloud.geometry.setAttribute('dataChillCuboidMask', new THREE.Float32BufferAttribute(mask, 1));
+    }
+
     private configurePointCloudMaterial(material: THREE.PointsMaterial): void {
         material.onBeforeCompile = (shader) => {
             shader.uniforms.dataChillBrightness = this.pointCloudBrightnessUniform;
             shader.uniforms.dataChillHeightColors = this.pointCloudHeightColorsUniform;
             shader.uniforms.dataChillHeightMin = this.pointCloudHeightMinUniform;
             shader.uniforms.dataChillHeightMax = this.pointCloudHeightMaxUniform;
+            shader.uniforms.dataChillCuboidColors = this.pointCloudCuboidColorsUniform;
             shader.vertexShader = shader.vertexShader.replace(
                 'void main() {',
-                'uniform float dataChillHeightMin;\nuniform float dataChillHeightMax;\nvarying float dataChillHeight;\nvoid main() {',
+                'attribute float dataChillCuboidMask;\nvarying float dataChillCuboidMaskValue;\nuniform float dataChillHeightMin;\nuniform float dataChillHeightMax;\nvarying float dataChillHeight;\nvoid main() {',
             ).replace(
                 '#include <begin_vertex>',
-                '#include <begin_vertex>\n    dataChillHeight = clamp((position.z - dataChillHeightMin) / max(dataChillHeightMax - dataChillHeightMin, 0.001), 0.0, 1.0);',
+                '#include <begin_vertex>\n    dataChillCuboidMaskValue = dataChillCuboidMask;\n    dataChillHeight = clamp((position.z - dataChillHeightMin) / max(dataChillHeightMax - dataChillHeightMin, 0.001), 0.0, 1.0);',
             );
             shader.fragmentShader = shader.fragmentShader.replace(
                 'void main() {',
-                'uniform float dataChillBrightness;\nuniform float dataChillHeightColors;\nuniform float dataChillHeightMin;\nuniform float dataChillHeightMax;\nvarying float dataChillHeight;\nvoid main() {',
+                'uniform float dataChillBrightness;\nuniform float dataChillHeightColors;\nuniform float dataChillCuboidColors;\nuniform float dataChillHeightMin;\nuniform float dataChillHeightMax;\nvarying float dataChillHeight;\nvarying float dataChillCuboidMaskValue;\nvoid main() {',
             ).replace(
                 '#include <color_fragment>',
-                '#include <color_fragment>\n    vec3 dataChillLow = vec3(0.03, 0.12, 0.95);\n    vec3 dataChillMid = vec3(0.05, 0.85, 0.35);\n    vec3 dataChillHigh = vec3(0.95, 0.08, 0.02);\n    vec3 dataChillColor = dataChillHeight < 0.5 ? mix(dataChillLow, dataChillMid, dataChillHeight * 2.0) : mix(dataChillMid, dataChillHigh, (dataChillHeight - 0.5) * 2.0);\n    diffuseColor.rgb = mix(diffuseColor.rgb, dataChillColor, dataChillHeightColors);\n    diffuseColor.rgb *= dataChillBrightness;',
+                '#include <color_fragment>\n    vec3 dataChillLow = vec3(0.03, 0.12, 0.95);\n    vec3 dataChillMid = vec3(0.05, 0.85, 0.35);\n    vec3 dataChillHigh = vec3(0.95, 0.08, 0.02);\n    vec3 dataChillColor = dataChillHeight < 0.5 ? mix(dataChillLow, dataChillMid, dataChillHeight * 2.0) : mix(dataChillMid, dataChillHigh, (dataChillHeight - 0.5) * 2.0);\n    float dataChillHeightWeight = dataChillHeightColors * (1.0 - dataChillCuboidMaskValue * dataChillCuboidColors);\n    diffuseColor.rgb = mix(diffuseColor.rgb, dataChillColor, dataChillHeightWeight);\n    diffuseColor.rgb *= dataChillBrightness;',
             );
         };
         material.customProgramCacheKey = () => 'datachill-point-cloud-brightness-v1';
@@ -1744,6 +1814,7 @@ export class Canvas3dViewImpl implements Canvas3dView, Listener {
             this.views[ViewType.PERSPECTIVE].scene.children[0].add(this.cube.perspective);
         } else if (reason === UpdateReasons.OBJECTS_UPDATED) {
             this.setupObjectsIncremental(model.objects);
+            this.updatePointCloudCuboidColors();
             this.updateDistanceOverlay();
         } else if (reason === UpdateReasons.DRAG_CANVAS) {
             this.isPerspectiveBeingDragged = true;
@@ -1842,6 +1913,7 @@ export class Canvas3dViewImpl implements Canvas3dView, Listener {
 
         this.drawnObjects = {};
         this.activatedElementID = null;
+        this.originalPointCloudColors = null;
 
         Object.keys(this.views).forEach((view: string): void => {
             const viewData = this.views[view as keyof Views];
@@ -2097,6 +2169,7 @@ export class Canvas3dViewImpl implements Canvas3dView, Listener {
 
         this.setPointCloudBrightness(this.pointCloudBrightness);
         this.setPointCloudHeightColors(this.pointCloudHeightColorsUniform.value > 0);
+        this.setPointCloudCuboidColors(this.pointCloudCuboidColorsEnabled);
         this.updateDistanceOverlay();
         this.views.front.scene.add(frontScenePlane);
 

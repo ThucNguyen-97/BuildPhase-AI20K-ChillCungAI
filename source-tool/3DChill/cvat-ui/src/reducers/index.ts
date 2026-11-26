@@ -1089,6 +1089,7 @@ export interface PlayerSettingsState {
     brightnessLevel: number;
     pointCloudBrightness: number;
     showPointCloudHeightColors: boolean;
+    showPointCloudCuboidColors: boolean;
     contrastLevel: number;
     saturationLevel: number;
 }

@@ -29,6 +29,7 @@ interface Canvas3d {
     render(): void;
     setPointCloudBrightness(level: number): void;
     setPointCloudHeightColors(enabled: boolean): void;
+    setPointCloudCuboidColors(enabled: boolean): void;
     setDistanceOverlayVisible(visible: boolean): void;
     setDistanceRingCount(count: number): void;
     keyControls(keys: KeyboardEvent): void;
@@ -75,6 +76,10 @@ class Canvas3dImpl implements Canvas3d {
 
     public setPointCloudHeightColors(enabled: boolean): void {
         this.view.setPointCloudHeightColors(enabled);
+    }
+
+    public setPointCloudCuboidColors(enabled: boolean): void {
+        this.view.setPointCloudCuboidColors(enabled);
     }
 
     public setDistanceOverlayVisible(visible: boolean): void {

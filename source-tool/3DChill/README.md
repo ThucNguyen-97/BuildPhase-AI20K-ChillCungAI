@@ -8,6 +8,8 @@ Tool native cho CVAT local, hỗ trợ annotator làm việc với point cloud 3
 
 - Tăng độ sáng point cloud từ `100%` đến `900%`.
 - Bật/tắt dãy màu theo độ cao Z như bản đồ địa hình: xanh dương → xanh lá → vàng → đỏ.
+- Tô màu các điểm nằm trong cuboid theo màu của label tương ứng; ví dụ label `Car` màu đỏ thì các điểm bên trong cuboid đó cũng màu đỏ.
+- Khi bật đồng thời hai chế độ màu, màu theo label được ưu tiên bên trong cuboid, còn các điểm bên ngoài vẫn dùng màu theo độ cao hoặc màu gốc.
 - Hiển thị khoảng cách từ ego đến tâm cuboid.
 - Hiển thị vòng khoảng cách sát mặt đất, điều chỉnh được từ `3` đến `7` vòng.
 - Có checkbox bật/tắt nhóm khoảng cách trong Appearance.
@@ -46,6 +48,7 @@ Mở `http://localhost:8080`, nhấn `Ctrl+F5`, vào job 3D và mở `Appearance
 
 - `Point cloud brightness` có giá trị tối đa `900%`.
 - Checkbox `Color by height` bật/tắt được và đổi màu point cloud theo độ cao.
+- Checkbox `Color points by cuboid label` bật/tắt được và áp màu label cho các điểm nằm trong cuboid.
 - Checkbox `Show distances` bật/tắt được.
 - `Distance rings` nhận giá trị từ `3` đến `7`.
 

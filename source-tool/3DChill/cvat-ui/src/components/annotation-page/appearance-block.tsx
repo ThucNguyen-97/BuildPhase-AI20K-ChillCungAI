@@ -30,6 +30,7 @@ import {
     changeShowDistanceOverlay as changeShowDistanceOverlayAction,
     changeDistanceRingCount as changeDistanceRingCountAction,
     changePointCloudHeightColors as changePointCloudHeightColorsAction,
+    changePointCloudCuboidColors as changePointCloudCuboidColorsAction,
     changeOrientationVisibility as changeOrientationVisibilityAction,
 } from 'actions/settings-actions';
 import { registerComponentShortcuts } from 'actions/shortcuts-actions';
@@ -71,6 +72,7 @@ interface StateToProps {
     keyMap: KeyMap;
     pointCloudBrightness: number;
     showPointCloudHeightColors: boolean;
+    showPointCloudCuboidColors: boolean;
     canvasInstance: Canvas3d | null;
 }
 
@@ -87,6 +89,7 @@ interface DispatchToProps {
     changeOrientationVisibility(orientationVisibility: Partial<OrientationVisibility>): void;
     changePointCloudBrightnessLevel(level: number): void;
     changePointCloudHeightColors(show: boolean): void;
+    changePointCloudCuboidColors(show: boolean): void;
 }
 
 function mapStateToProps(state: CombinedState): StateToProps {
@@ -106,7 +109,7 @@ function mapStateToProps(state: CombinedState): StateToProps {
             },
         },
         shortcuts: { keyMap },
-        settings: { player: { pointCloudBrightness, showPointCloudHeightColors } },
+        settings: { player: { pointCloudBrightness, showPointCloudHeightColors, showPointCloudCuboidColors } },
     } = state;
 
     return {
@@ -126,6 +129,7 @@ function mapStateToProps(state: CombinedState): StateToProps {
         keyMap,
         pointCloudBrightness,
         showPointCloudHeightColors,
+        showPointCloudCuboidColors,
         canvasInstance: canvasInstance as Canvas3d | null,
     };
 }
@@ -168,6 +172,9 @@ function mapDispatchToProps(dispatch: Dispatch<AnyAction>): DispatchToProps {
         changePointCloudHeightColors(show: boolean): void {
             dispatch(changePointCloudHeightColorsAction(show));
         },
+        changePointCloudCuboidColors(show: boolean): void {
+            dispatch(changePointCloudCuboidColorsAction(show));
+        },
     };
 }
 
@@ -194,12 +201,14 @@ function AppearanceBlock(props: Props): JSX.Element {
         changeShowDistanceOverlay,
         changeDistanceRingCount,
         changePointCloudHeightColors,
+        changePointCloudCuboidColors,
         changeOrientationVisibility,
         changePointCloudBrightnessLevel,
         jobInstance,
         keyMap,
         pointCloudBrightness,
         showPointCloudHeightColors,
+        showPointCloudCuboidColors,
         canvasInstance,
         showDistanceOverlay,
         distanceRingCount,
@@ -219,6 +228,12 @@ function AppearanceBlock(props: Props): JSX.Element {
             canvasInstance.setPointCloudHeightColors(showPointCloudHeightColors);
         }
     }, [is3D, canvasInstance, showPointCloudHeightColors]);
+
+    useEffect(() => {
+        if (is3D && canvasInstance) {
+            canvasInstance.setPointCloudCuboidColors(showPointCloudCuboidColors);
+        }
+    }, [is3D, canvasInstance, showPointCloudCuboidColors]);
 
     useEffect(() => {
         if (is3D && canvasInstance) {
@@ -361,6 +376,22 @@ function AppearanceBlock(props: Props): JSX.Element {
                                     }}
                                 />
                                 <span>Color by height</span>
+                            </label>
+                        )}
+                        {is3D && (
+                            <label className='cvat-appearance-height-colors-checkbox'>
+                                <input
+                                    type='checkbox'
+                                    checked={Boolean(showPointCloudCuboidColors)}
+                                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                                        const enabled = event.target.checked;
+                                        changePointCloudCuboidColors(enabled);
+                                        if (canvasInstance) {
+                                            canvasInstance.setPointCloudCuboidColors(enabled);
+                                        }
+                                    }}
+                                />
+                                <span>Color points by cuboid label</span>
                             </label>
                         )}
                         {is3D && (
