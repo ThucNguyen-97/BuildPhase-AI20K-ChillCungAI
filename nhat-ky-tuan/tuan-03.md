@@ -18,7 +18,7 @@ Cập nhật lần cuối: 26/11/2026
 
 | # | Nội dung công việc | Annotator | Reviewer | Hoàn thành | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | Job 2672  | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | 🟡 Đang làm · 15/40 frame | 37,5% |
+| 1 | Job 2672  | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | ✅ Xong · 40/40 frame | Đã chuyển reviewer |
 | 2 | Job 2673  | Đinh Đức Hiếu | Nguyễn Hoài Nam | ✅ Xong · 40/40 frame | Đã chuyển reviewer |
 | 3 | Job 2674  | Nguyễn Quốc Thắng | Doãn Thị Phương Thảo | 🟡 Đang làm · 30/40 frame | 75% |
 | 4 | Job 2675  | Nguyễn Hoài Nam | Đinh Đức Hiếu | ✅ Xong · 40/40 frame | Đã chuyển reviewer |
