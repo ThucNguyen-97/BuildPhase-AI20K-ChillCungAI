@@ -763,9 +763,11 @@ export class Canvas3dViewImpl implements Canvas3dView, Listener {
             }
 
             if (matchingColor) {
-                colors[index * 3] = matchingColor.r * 255;
-                colors[index * 3 + 1] = matchingColor.g * 255;
-                colors[index * 3 + 2] = matchingColor.b * 255;
+                // BufferGeometry vertex colors are normalized floats in the [0, 1]
+                // range. Writing 0..255 here clamps most label colors to white.
+                colors[index * 3] = matchingColor.r;
+                colors[index * 3 + 1] = matchingColor.g;
+                colors[index * 3 + 2] = matchingColor.b;
                 mask[index] = 1;
             } else {
                 colors[index * 3] = this.originalPointCloudColors[index * 3];
