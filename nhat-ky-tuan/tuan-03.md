@@ -18,11 +18,11 @@ Cập nhật lần cuối: 26/11/2026
 
 | # | Nội dung công việc | Annotator | Reviewer | Hoàn thành | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | Job 2672  | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | ✅ Xong · 40/40 frame | Đã chuyển reviewer |
-| 2 | Job 2673  | Đinh Đức Hiếu | Nguyễn Hoài Nam | ✅ Xong · 40/40 frame | Đã chuyển reviewer |
-| 3 | Job 2674  | Nguyễn Quốc Thắng | Doãn Thị Phương Thảo | 🟡 Đang làm · 30/40 frame | 75% |
-| 4 | Job 2675  | Nguyễn Hoài Nam | Đinh Đức Hiếu | ✅ Xong · 40/40 frame | Đã chuyển reviewer |
-| 5 | Job 2676  | Nguyễn Quang Thức | Nguyễn Hoài Nam | ✅ Xong · 40/40 frame | Đã chuyển reviewer |
+| 1 | Job 2672  | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | ✅ Xong · 40/40 frame | Đang review |
+| 2 | Job 2673  | Đinh Đức Hiếu | Nguyễn Hoài Nam | ✅ Xong · 40/40 frame | Đang review |
+| 3 | Job 2674  | Nguyễn Quốc Thắng | Doãn Thị Phương Thảo | ✅ Xong · 40/40 frame | Đang review |
+| 4 | Job 2675  | Nguyễn Hoài Nam | Đinh Đức Hiếu | ✅ Xong · 40/40 frame | Đang review |
+| 5 | Job 2676  | Nguyễn Quang Thức | Nguyễn Hoài Nam | ✅ Xong · 40/40 frame | Đang review |
 |  |
 
 Mức hoàn thành: ✅ xong **và đã qua review** · 🟡 đang làm (ghi %) · ⛔ bị chặn (ghi lý do) · ⬜ chưa bắt đầu
