@@ -33,7 +33,7 @@ Thêm tool thì thêm một dòng vào bảng:
 
 | Tool | Giải quyết | Người viết | Trạng thái |
 |---|---|---|---|
-| [3DCuboidChill](3DCuboidChill/) | Hỗ trợ hiển thị và thao tác 3D Cuboid trên CVAT | Nguyễn Quang Thức | MVP |
+| [3DCuboidChill](3DCuboidChill/) | [P-023](../problem-backlog.md#p-023): tăng độ sáng point cloud trong Appearance | Nguyễn Quang Thức | MVP |
 
 ## Mẫu README cho từng tool
 

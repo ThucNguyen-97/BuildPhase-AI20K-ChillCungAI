@@ -34,6 +34,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
 | [P-020](#p-020) | Pose: ảnh tối, nhoè, không phân biệt được người lái với ghế — bỏ frame hay gán toàn bộ Outside | Guideline chưa nói tới | §4, §5 | Nguyễn Quốc Thắng | ✅ Hoàn thành — 19/11/2026 | Đã xử lý theo commit `ce14411` |
 | [P-021](#p-021) | Pose: ảnh có 3 cỡ khác nhau, guideline ghi 960 × 540 — sai số ±5 / ±20 px tính theo cỡ nào | Guideline mâu thuẫn | §1, §2 | Nguyễn Quốc Thắng | ✅ Hoàn thành — 19/11/2026 | Đã xử lý theo commit `ce14411` |
 | [P-022](#p-022) | Có gán nhãn riêng cho xe tự hành trong dữ liệu 3D Cuboid không | Guideline chưa nói tới | — | Nguyễn Quang Thức | ✅ Hoàn thành — 26/11/2026 | [QĐ-009](so-quyet-dinh.md#qđ-009) hiệu lực từ 26/11/2026 |
+| [P-023](#p-023) | Point cloud quá tối, khó nhìn rõ đối tượng khi thao tác 3D Cuboid | Pain point công cụ | — | Nguyễn Quang Thức | ✅ Hoàn thành — 26/11/2026 | [QĐ-010](so-quyet-dinh.md#qđ-010) hiệu lực từ 26/11/2026 |
 
 **Loại**
 
@@ -506,6 +507,25 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   2. Không gán nhãn riêng cho xe tự hành; chỉ gán các đối tượng giao thông cần nhận diện theo schema của task. **Chọn.**
 - **Quyết định áp dụng:** Không gán nhãn riêng cho xe tự hành.
 - **Kết quả:** ✅ Hoàn thành — [QĐ-009](so-quyet-dinh.md#qđ-009), hiệu lực từ 26/11/2026.
+
+## P-023
+
+**Point cloud quá tối, khó nhìn rõ đối tượng khi thao tác 3D Cuboid**
+
+- **Loại:** Pain point công cụ
+- **Mục guideline:** —
+- **Người phát hiện:** Nguyễn Quang Thức · 26/11/2026 (rà task 636 trên CVAT)
+- **Người phụ trách:** Nguyễn Quang Thức
+- **Link CVAT:** [task 636](https://cvat.edufun.ai/tasks/636)
+- **Mô tả:** Khi làm việc ở chế độ 3D Cuboid, point cloud hiển thị quá tối ở một số cảnh nên khó nhận diện
+  hình dạng và vị trí đối tượng. CVAT chưa có điều khiển riêng trong khu vực Appearance để tăng độ sáng point cloud
+  mà không làm thay đổi ảnh camera.
+- **Hướng đang cân nhắc:**
+  1. Tăng độ sáng toàn bộ giao diện hoặc ảnh camera — làm sai độ sáng các thành phần khác. Loại.
+  2. Tạo tiện ích hiển thị riêng trong Appearance, chỉ điều chỉnh brightness của canvas point cloud chính — **Chọn.**
+- **Xử lý tạm trong lúc chờ:** tăng độ sáng màn hình hoặc điều chỉnh thủ công, nhưng không ổn định giữa các máy.
+- **Quyết định áp dụng:** Dùng tiện ích `3DCuboidChill` để điều chỉnh `Point cloud brightness` từ 100% đến 300%.
+- **Kết quả:** ✅ Hoàn thành — [QĐ-010](so-quyet-dinh.md#qđ-010), hiệu lực từ 26/11/2026.
 
 ---
 
