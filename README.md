@@ -1,10 +1,3 @@
-# Repo đội
-
-Repo làm việc của một đội gán nhãn. Mỗi đội nhận một bản sao của template này.
-
-> Tên người, handle GitHub, số liệu và link CVAT trong các file mẫu đều là **giả**,
-> chỉ để minh hoạ cách ghi. Thay bằng dữ liệu của đội khi bắt đầu.
-
 ## Có gì trong repo
 
 | Đường dẫn | Dùng để | Cập nhật khi nào |
@@ -13,6 +6,13 @@ Repo làm việc của một đội gán nhãn. Mỗi đội nhận một bản 
 | [`problem-backlog.md`](problem-backlog.md) | Edge case gặp khi gán nhãn mà guideline chưa trả lời được, kèm link CVAT | **Ngay khi gặp** |
 | [`so-quyet-dinh.md`](so-quyet-dinh.md) | Những gì đội đã chốt, và vì sao | Mỗi lần chốt một vấn đề |
 | [`source-tool/`](source-tool/) | Source code công cụ đội tự viết để gỡ pain point khi gán nhãn | Khi đã xác định được pain point đáng làm tool |
+
+## Trạng thái chốt báo cáo
+
+- Toàn bộ 5 job của tuần 03 đã hoàn thành và qua review: **200/200 frame, 5/5 job**.
+- Toàn bộ problem backlog thực tế từ P-004 đến P-023 đã có người phụ trách và trạng thái hoàn thành; các mục đã chốt đều liên kết tới sổ quyết định tương ứng.
+- Các quyết định mới nhất là [QĐ-009](so-quyet-dinh.md#qđ-009) về xe tự hành và [QĐ-010](so-quyet-dinh.md#qđ-010) về tăng độ sáng point cloud bằng `Chill`.
+- [Nhật ký tuần 03](nhat-ky-tuan/tuan-03.md) là báo cáo tổng kết hiện tại; nhật ký tuần 01–02 được giữ nguyên như các snapshot lịch sử.
 
 ## Các file nối với nhau thế nào
 

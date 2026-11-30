@@ -1,5 +1,5 @@
 # Nhật ký tuần 03 · 23/11 – 29/11/2026
-Cập nhật lần cuối: 26/11/2026
+Cập nhật lần cuối: 30/11/2026
 
 **Lead tuần này:** Nguyễn Quang Thức 
 **Dữ liệu / task CVAT:** 3D Cuboid (`CUBOID3D`) — [task 636](https://cvat.edufun.ai/tasks/636)  
@@ -18,25 +18,26 @@ Cập nhật lần cuối: 26/11/2026
 
 | # | Nội dung công việc | Annotator | Reviewer | Hoàn thành | Ghi chú |
 |---|---|---|---|---|---|
-| 1 | Job 2672  | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | ✅ Xong · 40/40 frame | Đang review |
-| 2 | Job 2673  | Đinh Đức Hiếu | Nguyễn Hoài Nam | ✅ Xong · 40/40 frame | Đang review |
-| 3 | Job 2674  | Nguyễn Quốc Thắng | Doãn Thị Phương Thảo | ✅ Xong · 40/40 frame | Đang review |
-| 4 | Job 2675  | Nguyễn Hoài Nam | Đinh Đức Hiếu | ✅ Xong · 40/40 frame | Đang review |
-| 5 | Job 2676  | Nguyễn Quang Thức | Nguyễn Hoài Nam | ✅ Xong · 40/40 frame | Đang review |
-|  |
+| 1 | Job 2672  | Doãn Thị Phương Thảo | Nguyễn Quốc Thắng | ✅ Xong và đã qua review · 40/40 frame | ✅ Xong và đã qua review |
+| 2 | Job 2673  | Đinh Đức Hiếu | Nguyễn Hoài Nam | ✅ Xong và đã qua review · 40/40 frame | ✅ Xong và đã qua review |
+| 3 | Job 2674  | Nguyễn Quốc Thắng | Doãn Thị Phương Thảo | ✅ Xong và đã qua review · 40/40 frame | ✅ Xong và đã qua review |
+| 4 | Job 2675  | Nguyễn Hoài Nam | Đinh Đức Hiếu | ✅ Xong và đã qua review · 40/40 frame | ✅ Xong và đã qua review |
+| 5 | Job 2676  | Nguyễn Quang Thức | Nguyễn Hoài Nam | ✅ Xong và đã qua review · 40/40 frame | ✅ Xong và đã qua review |
 
 Mức hoàn thành: ✅ xong **và đã qua review** · 🟡 đang làm (ghi %) · ⛔ bị chặn (ghi lý do) · ⬜ chưa bắt đầu
 
 ## Tổng kết
 
-- Đã gán: **89 / 200 frame (44,5%)** (5 job × 40 frame) — cập nhật theo CVAT.
-- Qua review lần đầu: **0 / 5 job**.
-- Edge case mới / đã chốt: chưa ghi nhận; cập nhật vào `problem-backlog.md` và `so-quyet-dinh.md` khi phát sinh.
+- Đã gán: **200 / 200 frame (100%)** (5 job × 40 frame) — cập nhật theo CVAT.
+- Đã review: **5 / 5 job** (200/200 frame).
+- Edge case mới / đã chốt: đã cập nhật P-022/QĐ-009 về việc không gán nhãn riêng cho xe tự hành; ghi nhận P-023/QĐ-010 về point cloud quá tối và thống nhất dùng tool `Chill` để tăng độ sáng point cloud trong Appearance.
 
 ## Vướng mắc
 
 - Chưa có
 
-## Kế hoạch tuần sau
+## Kết luận chốt
 
-- Cần BTC cung cấp thông tin mới có thể lập kế hoạch tuần sau.
+Nhóm đã hoàn thành toàn bộ phần việc được giao trong tuần 03. Tất cả 5 job đã đủ
+40/40 frame và đã qua review; các edge case phát sinh đã được ghi vào backlog,
+chốt trong sổ quyết định và phản ánh vào công cụ `Chill`.

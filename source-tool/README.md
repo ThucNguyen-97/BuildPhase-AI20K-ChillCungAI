@@ -34,8 +34,11 @@ Thêm tool thì thêm một dòng vào bảng:
 | Tool | Giải quyết | Người viết | Trạng thái |
 |---|---|---|---|
 | [3DChill](3DChill/) | [P-023](../problem-backlog.md#p-023): hỗ trợ hiển thị point cloud và đo khoảng cách trong CVAT 3D local | Nguyễn Quang Thức | Native CVAT local |
+| [Chill](Chill/) | [P-023](../problem-backlog.md#p-023): tăng độ sáng point cloud trong khu vực Appearance | Nguyễn Quang Thức | Chrome extension cho CVAT online/local |
 
 `3DChill` được tích hợp native trực tiếp trong source CVAT local tại `D:\cvat` (frontend `cvat-ui` và renderer `cvat-canvas3d`), không phải browser extension và không dùng cho CVAT online.
+
+Extension browser hiện tại nằm ở [`Chill`](Chill/).
 
 ## Mẫu README cho từng tool
 

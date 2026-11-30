@@ -23,7 +23,7 @@ cũ được gán theo cách cũ.
 | [QĐ-007](#qđ-007) | Người đang ngồi trên xe là `rider`, còn lại là `person` / `pedestrian` | 15/11/2026 | [P-014](problem-backlog.md#p-014) | Hiệu lực — Đinh Đức Hiếu |
 | [QĐ-008](#qđ-008) | Tiến độ trong nhật ký lấy từ số frame có nhãn trên CVAT | 15/11/2026 | [P-016](problem-backlog.md#p-016) | Hiệu lực — Đinh Đức Hiếu |
 | [QĐ-009](#qđ-009) | Không gán nhãn riêng cho xe tự hành | 26/11/2026 | [P-022](problem-backlog.md#p-022) | Hiệu lực — Nguyễn Quang Thức |
-| [QĐ-010](#qđ-010) | Dùng 3DCuboidChill để tăng độ sáng point cloud trong Appearance | 26/11/2026 | [P-023](problem-backlog.md#p-023) | Hiệu lực — Nguyễn Quang Thức |
+| [QĐ-010](#qđ-010) | Dùng Chill để tăng độ sáng point cloud trong Appearance | 26/11/2026 | [P-023](problem-backlog.md#p-023) | Hiệu lực — Nguyễn Quang Thức |
 
 **Trạng thái:** Đề xuất (chờ đội họp duyệt — duyệt xong đổi sang Hiệu lực, ghi người chốt) · Hiệu lực · Bị thay bởi QĐ-xxx · Huỷ (ghi lý do)
 
@@ -259,7 +259,7 @@ cũ được gán theo cách cũ.
 
 ## QĐ-010
 
-**Dùng 3DCuboidChill để tăng độ sáng point cloud trong Appearance**
+**Dùng Chill để tăng độ sáng point cloud trong Appearance**
 
 - **Ngày:** 26/11/2026
 - **Người phụ trách:** Nguyễn Quang Thức (tác giả commit `a41f15c`, 26/11/2026)
@@ -269,9 +269,9 @@ cũ được gán theo cách cũ.
   camera làm thay đổi các thành phần không liên quan và không tạo được thiết lập thống nhất cho người dùng.
 - **Các phương án đã cân nhắc:**
   1. *Tăng sáng toàn bộ giao diện/ảnh camera* — ảnh hưởng cả camera context và các thành phần khác. Loại.
-  2. *Dùng tiện ích 3DCuboidChill, tích hợp vào Appearance và chỉ lọc canvas point cloud chính* — đúng pain point,
+  2. *Dùng tiện ích Chill, tích hợp vào Appearance và chỉ lọc canvas point cloud chính* — đúng pain point,
      có thể điều chỉnh theo nhu cầu và không sửa dữ liệu annotation. **Chọn.**
-- **Quyết định:** Dùng `3DCuboidChill` để điều chỉnh `Point cloud brightness` từ 100% đến 300%. Tính năng chỉ thay đổi
+- **Quyết định:** Dùng `Chill` để điều chỉnh `Point cloud brightness` từ 100% đến 300%. Tính năng chỉ thay đổi
   lớp hiển thị point cloud chính, không thay đổi ảnh camera, tọa độ, annotation hoặc dữ liệu cuboid.
 - **Việc phải làm theo:**
   - [x] Tích hợp panel vào khu vực Appearance của CVAT (Nguyễn Quang Thức)

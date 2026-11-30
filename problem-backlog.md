@@ -524,7 +524,7 @@ mỗi người sẽ tự xử lý theo một kiểu — và đó là nguồn l�
   1. Tăng độ sáng toàn bộ giao diện hoặc ảnh camera — làm sai độ sáng các thành phần khác. Loại.
   2. Tạo tiện ích hiển thị riêng trong Appearance, chỉ điều chỉnh brightness của canvas point cloud chính — **Chọn.**
 - **Xử lý tạm trong lúc chờ:** tăng độ sáng màn hình hoặc điều chỉnh thủ công, nhưng không ổn định giữa các máy.
-- **Quyết định áp dụng:** Dùng tiện ích `3DCuboidChill` để điều chỉnh `Point cloud brightness` từ 100% đến 300%.
+- **Quyết định áp dụng:** Dùng tiện ích `Chill` để điều chỉnh `Point cloud brightness` từ 100% đến 300%.
 - **Kết quả:** ✅ Hoàn thành — [QĐ-010](so-quyet-dinh.md#qđ-010), hiệu lực từ 26/11/2026.
 
 ---
