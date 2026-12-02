@@ -110,6 +110,12 @@ def load_sam2():
     if sam2_predictor is not None:
         return sam2_predictor
     try:
+        # The Colab setup clones SAM2 to /content/sam2.  Editable installation
+        # can be skipped or lose its kernel path, so make the source checkout
+        # importable as a fallback before importing the package.
+        sam2_repo = str(SAM2_REPO.resolve())
+        if sam2_repo not in sys.path:
+            sys.path.insert(0, sam2_repo)
         # SAM2 refuses to import when Python runs from the repository's
         # parent directory (/content in Colab), because that shadows the
         # installed package with the cloned repository folder.
@@ -181,6 +187,10 @@ def encode_mask(mask: np.ndarray) -> str:
 
 
 def segment_boxes(pil_image: Image.Image, boxes: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    # There is nothing for SAM2 to segment when YOLO found no objects.  Avoid
+    # loading a 150 MB checkpoint just to return an empty result.
+    if not boxes:
+        return boxes, 0
     predictor = load_sam2()
     started = time.perf_counter()
     image_array = np.asarray(pil_image)
