@@ -32,9 +32,9 @@ SAM2_CHECKPOINT = os.getenv("SAM2_CHECKPOINT", f"/content/sam2.1_hiera_{SAM2_SIZ
 SAM2_REPO = Path(os.getenv("SAM2_REPO", "/content/sam2"))
 SAM2_CONFIG_NAMES = {"tiny": "t", "small": "s", "base_plus": "b+", "large": "l"}
 SAM2_CONFIG_PATH = SAM2_REPO / "sam2" / "configs" / "sam2.1" / f"sam2.1_hiera_{SAM2_CONFIG_NAMES.get(SAM2_SIZE, 't')}.yaml"
-# Hydra resolves SAM2 configs from the installed `sam2` config module; it
-# expects a package-relative config name, not an absolute filesystem path.
-SAM2_CONFIG_NAME = f"sam2.1/sam2.1_hiera_{SAM2_CONFIG_NAMES.get(SAM2_SIZE, 't')}.yaml"
+# Hydra resolves SAM2 configs from the installed `sam2` config module. The
+# package-relative name includes the `configs/` prefix.
+SAM2_CONFIG_NAME = f"configs/sam2.1/sam2.1_hiera_{SAM2_CONFIG_NAMES.get(SAM2_SIZE, 't')}.yaml"
 
 
 def resolve_device(requested: str) -> str:
@@ -46,7 +46,12 @@ def resolve_device(requested: str) -> str:
     return requested
 
 
-DEVICE = resolve_device(REQUESTED_DEVICE)
+# Ultralytics accepts CUDA indexes such as "0". SAM2 calls model.to(device)
+# and needs a torch-compatible device name such as "cuda" or "cpu".
+YOLO_DEVICE = resolve_device(REQUESTED_DEVICE)
+SAM2_DEVICE = "cuda" if YOLO_DEVICE != "cpu" and torch.cuda.is_available() else "cpu"
+# Internal compatibility alias for existing YOLO code paths.
+DEVICE = YOLO_DEVICE
 
 app = FastAPI(title="M26 YOLO-World + SAM2.1 API", version="2.0.0")
 app.add_middleware(
@@ -123,7 +128,7 @@ def load_sam2():
             raise FileNotFoundError(f"Không tìm thấy checkpoint SAM2: {SAM2_CHECKPOINT}")
         if not SAM2_CONFIG_PATH.exists():
             raise FileNotFoundError(f"Không tìm thấy config SAM2: {SAM2_CONFIG_PATH}")
-        sam_model = build_sam2(SAM2_CONFIG_NAME, SAM2_CHECKPOINT, device=DEVICE)
+        sam_model = build_sam2(SAM2_CONFIG_NAME, SAM2_CHECKPOINT, device=SAM2_DEVICE)
         sam2_predictor = SAM2ImagePredictor(sam_model)
         sam2_error = None
         return sam2_predictor
@@ -183,7 +188,11 @@ def segment_boxes(pil_image: Image.Image, boxes: list[dict[str, Any]]) -> tuple[
     for box in boxes:
         xyxy = np.array([box["x"], box["y"], box["x"] + box["width"], box["y"] + box["height"]], dtype=np.float32)
         context = torch.inference_mode()
-        autocast = torch.autocast("cuda", dtype=torch.bfloat16) if DEVICE != "cpu" else torch.autocast("cpu", enabled=False)
+        autocast = (
+            torch.autocast("cuda", dtype=torch.bfloat16)
+            if SAM2_DEVICE == "cuda"
+            else torch.autocast("cpu", enabled=False)
+        )
         with context, autocast:
             masks, scores, _ = predictor.predict(box=xyxy, multimask_output=False)
         mask = masks[0] if masks.ndim == 3 else masks
@@ -204,7 +213,8 @@ def health():
         "service": "yolo-world",
         "model": loaded_model_name or MODEL_NAME,
         "requested_device": REQUESTED_DEVICE,
-        "device": DEVICE,
+        "device": YOLO_DEVICE,
+        "sam2_device": SAM2_DEVICE,
         "cuda_available": torch.cuda.is_available(),
         "cuda_device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
         "model_loaded": model is not None,
