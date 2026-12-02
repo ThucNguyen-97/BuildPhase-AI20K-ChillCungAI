@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import os
 import re
+import sys
 import time
 import base64
 from pathlib import Path
@@ -105,6 +106,12 @@ def load_sam2():
         # parent directory (/content in Colab), because that shadows the
         # installed package with the cloned repository folder.
         repo_parent = SAM2_REPO.resolve().parent
+        # Removing the repository parent from sys.path is required even when
+        # the notebook already changed the current directory to /tmp.
+        sys.path[:] = [
+            entry for entry in sys.path
+            if Path(entry or os.getcwd()).resolve() != repo_parent
+        ]
         if Path.cwd().resolve() == repo_parent:
             os.chdir('/tmp')
         from sam2.build_sam import build_sam2
