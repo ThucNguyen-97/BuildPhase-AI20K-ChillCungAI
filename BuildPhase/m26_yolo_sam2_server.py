@@ -101,6 +101,12 @@ def load_sam2():
     if sam2_predictor is not None:
         return sam2_predictor
     try:
+        # SAM2 refuses to import when Python runs from the repository's
+        # parent directory (/content in Colab), because that shadows the
+        # installed package with the cloned repository folder.
+        repo_parent = SAM2_REPO.resolve().parent
+        if Path.cwd().resolve() == repo_parent:
+            os.chdir('/tmp')
         from sam2.build_sam import build_sam2
         from sam2.sam2_image_predictor import SAM2ImagePredictor
         if not Path(SAM2_CHECKPOINT).exists():
