@@ -212,7 +212,10 @@
     function apiUrl() { const value = normalizeApiUrl($('apiUrl').value); if (!value) throw new Error('Hãy dán URL API Colab trước.'); return value; }
     async function checkHealth() {
       try {
-        const response = await fetch(apiUrl() + '/health', { method:'GET' });
+        const response = await fetch(apiUrl() + '/health', {
+          method:'GET',
+          headers: { 'ngrok-skip-browser-warning': 'true' }
+        });
         const result = await response.json();
         if (!response.ok || !result.ok) throw new Error(result.error || 'YOLO-World chưa sẵn sàng');
         $('connectionStatus').textContent = `Colab connected · ${result.model}`;
@@ -224,7 +227,11 @@
     }
     async function requestAnalysis(file, prompt, model, segment) {
       const form = new FormData(); form.append('image', file); form.append('prompt', prompt); form.append('model_name', model);
-      const response = await fetch(apiUrl() + (segment ? '/analyze' : '/detect'), { method:'POST', body:form });
+      const response = await fetch(apiUrl() + (segment ? '/analyze' : '/detect'), {
+        method:'POST',
+        headers: { 'ngrok-skip-browser-warning': 'true' },
+        body:form
+      });
       const result = await response.json();
       if (!response.ok || result.error || result.detail) throw new Error(result.error || result.detail || 'Backend request failed');
       return result;
