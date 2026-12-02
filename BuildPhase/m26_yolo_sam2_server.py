@@ -31,7 +31,10 @@ SAM2_SIZE = os.getenv("SAM2_SIZE", "tiny").strip().lower()
 SAM2_CHECKPOINT = os.getenv("SAM2_CHECKPOINT", f"/content/sam2.1_hiera_{SAM2_SIZE}.pt")
 SAM2_REPO = Path(os.getenv("SAM2_REPO", "/content/sam2"))
 SAM2_CONFIG_NAMES = {"tiny": "t", "small": "s", "base_plus": "b+", "large": "l"}
-SAM2_CONFIG = SAM2_REPO / "sam2" / "configs" / "sam2.1" / f"sam2.1_hiera_{SAM2_CONFIG_NAMES.get(SAM2_SIZE, 't')}.yaml"
+SAM2_CONFIG_PATH = SAM2_REPO / "sam2" / "configs" / "sam2.1" / f"sam2.1_hiera_{SAM2_CONFIG_NAMES.get(SAM2_SIZE, 't')}.yaml"
+# Hydra resolves SAM2 configs from the installed `sam2` config module; it
+# expects a package-relative config name, not an absolute filesystem path.
+SAM2_CONFIG_NAME = f"sam2.1/sam2.1_hiera_{SAM2_CONFIG_NAMES.get(SAM2_SIZE, 't')}.yaml"
 
 
 def resolve_device(requested: str) -> str:
@@ -118,9 +121,9 @@ def load_sam2():
         from sam2.sam2_image_predictor import SAM2ImagePredictor
         if not Path(SAM2_CHECKPOINT).exists():
             raise FileNotFoundError(f"Không tìm thấy checkpoint SAM2: {SAM2_CHECKPOINT}")
-        if not SAM2_CONFIG.exists():
-            raise FileNotFoundError(f"Không tìm thấy config SAM2: {SAM2_CONFIG}")
-        sam_model = build_sam2(str(SAM2_CONFIG), SAM2_CHECKPOINT, device=DEVICE)
+        if not SAM2_CONFIG_PATH.exists():
+            raise FileNotFoundError(f"Không tìm thấy config SAM2: {SAM2_CONFIG_PATH}")
+        sam_model = build_sam2(SAM2_CONFIG_NAME, SAM2_CHECKPOINT, device=DEVICE)
         sam2_predictor = SAM2ImagePredictor(sam_model)
         sam2_error = None
         return sam2_predictor
