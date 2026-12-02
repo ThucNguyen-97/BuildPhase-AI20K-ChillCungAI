@@ -28,6 +28,12 @@
     .upload strong { display:block; font-size:14px; margin-bottom:5px; }
     .upload span { display:block; color:var(--muted); font-size:12px; }
     input[type=file] { display:none; }
+    .sample-title { color:#344966; font-size:12px; font-weight:750; margin:16px 0 8px; }
+    .sample-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+    .sample { position:relative; aspect-ratio:1; padding:0; overflow:hidden; border:2px solid transparent; border-radius:8px; background:#edf2f9; cursor:pointer; }
+    .sample:hover, .sample.selected { border-color:var(--blue); }
+    .sample img { display:block; width:100%; height:100%; object-fit:cover; }
+    .sample span { position:absolute; right:3px; bottom:3px; color:#fff; background:rgba(16,35,63,.72); border-radius:4px; padding:2px 4px; font-size:9px; }
     .file-list { display:grid; gap:7px; margin-top:10px; max-height:150px; overflow:auto; }
     .file { display:flex; gap:8px; align-items:center; padding:8px 10px; border-radius:9px; background:#f3f6fb; font-size:12px; overflow:hidden; }
     .file b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:650; }
@@ -79,6 +85,8 @@
           <span>hoặc bấm để chọn nhiều ảnh · JPG, PNG, WEBP</span>
           <input id="imageInput" type="file" accept="image/*" multiple />
         </label>
+        <div class="sample-title">Hoặc chọn một trong 10 ảnh mẫu</div>
+        <div id="sampleGrid" class="sample-grid" aria-label="10 ảnh mẫu"></div>
         <div id="fileList" class="file-list"></div>
 
         <label for="apiUrl">2. URL API Colab</label>
@@ -128,6 +136,12 @@
     const $ = (id) => document.getElementById(id);
     let files = [], currentImage = null, currentBoxes = [], output = null;
     const imageInput = $('imageInput'), dropzone = $('dropzone');
+    const sampleImages = [
+      '000f157f-30b30f5e.jpg', '000f8d37-d4c09a0f.jpg', '006c0799-964a2695.jpg',
+      '006fdb67-f4820206.jpg', '00a9cd6b-b39be004.jpg', '00abf44e-04004ca0.jpg',
+      '00adbb3f-7757d4ea.jpg', '00b1dfed-a89dbe2b.jpg', '00c17a92-d4803287.jpg',
+      '00d77344-9fe25620.jpg'
+    ];
 
     imageInput.addEventListener('change', e => addFiles([...e.target.files]));
     ['dragenter','dragover'].forEach(name => dropzone.addEventListener(name, e => { e.preventDefault(); dropzone.classList.add('drag'); }));
@@ -140,6 +154,32 @@
     $('clearBtn').addEventListener('click', clearAll);
     $('runBtn').addEventListener('click', analyze);
     $('downloadBtn').addEventListener('click', downloadJson);
+    renderSampleImages();
+
+    function renderSampleImages() {
+      $('sampleGrid').innerHTML = sampleImages.map((name, i) => `
+        <button class="sample" type="button" data-sample="${name}" title="Chọn ảnh mẫu ${i + 1}">
+          <img src="sample_images/${name}" alt="Ảnh mẫu ${i + 1}" loading="lazy" />
+          <span>${i + 1}</span>
+        </button>
+      `).join('');
+      $('sampleGrid').querySelectorAll('.sample').forEach(button => {
+        button.addEventListener('click', () => chooseSample(button.dataset.sample, button));
+      });
+    }
+
+    async function chooseSample(name, button) {
+      try {
+        const response = await fetch(`sample_images/${encodeURIComponent(name)}`);
+        if (!response.ok) throw new Error('Không tải được ảnh mẫu.');
+        const blob = await response.blob();
+        addFiles([new File([blob], name, { type: blob.type || 'image/jpeg' })]);
+        $('sampleGrid').querySelectorAll('.sample').forEach(item => item.classList.remove('selected'));
+        button.classList.add('selected');
+      } catch (error) {
+        $('connectionStatus').textContent = error.message;
+      }
+    }
 
     function addFiles(incoming) {
       files = incoming;
@@ -238,7 +278,7 @@
     }
 
     function downloadJson() { const blob = new Blob([JSON.stringify(output,null,2)], {type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='yoloworld-bboxes.json'; a.click(); URL.revokeObjectURL(a.href); }
-    function clearAll() { files=[]; currentImage=null; currentBoxes=[]; output=null; imageInput.value=''; $('fileList').innerHTML=''; $('canvasWrap').innerHTML='<div class="empty"><div class="empty-icon">▧</div><strong>Chưa có kết quả</strong><p>Tải một ảnh lên, nhập prompt rồi bấm “Phân tích ảnh”.</p></div>'; $('imageLabel').textContent='Chưa có ảnh'; $('objectMetric').textContent='—'; $('confidenceMetric').textContent='—'; $('timeMetric').textContent='—'; $('runBtn').disabled=true; $('downloadBtn').disabled=true; }
+    function clearAll() { files=[]; currentImage=null; currentBoxes=[]; output=null; imageInput.value=''; $('fileList').innerHTML=''; $('sampleGrid').querySelectorAll('.sample').forEach(item => item.classList.remove('selected')); $('canvasWrap').innerHTML='<div class="empty"><div class="empty-icon">▧</div><strong>Chưa có kết quả</strong><p>Tải một ảnh lên, nhập prompt rồi bấm “Phân tích ảnh”.</p></div>'; $('imageLabel').textContent='Chưa có ảnh'; $('objectMetric').textContent='—'; $('confidenceMetric').textContent='—'; $('timeMetric').textContent='—'; $('runBtn').disabled=true; $('downloadBtn').disabled=true; }
     function formatBytes(n) { return n < 1024*1024 ? Math.round(n/1024)+' KB' : (n/1024/1024).toFixed(1)+' MB'; }
     function escapeHtml(s) { return s.replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[c])); }
   </script>

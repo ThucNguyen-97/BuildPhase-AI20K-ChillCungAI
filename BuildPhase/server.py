@@ -7,10 +7,12 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parent
 HTML = ROOT / "vlm-bbox-demo.html"
 app = FastAPI(title="M26 YOLO-World Frontend")
+app.mount("/sample_images", StaticFiles(directory=ROOT / "sample_images"), name="sample_images")
 
 
 @app.get("/")
