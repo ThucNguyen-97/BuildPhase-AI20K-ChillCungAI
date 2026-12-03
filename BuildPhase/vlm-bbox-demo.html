@@ -42,7 +42,10 @@
     .workspace { min-width:0; overflow:hidden; }
     .toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 16px; border-bottom:1px solid var(--line); }
     .toolbar-left { display:flex; gap:8px; align-items:center; min-width:0; }
+    .toolbar-actions { display:flex; align-items:center; gap:8px; }
+    .export-format { border:1px solid var(--line); border-radius:9px; padding:8px 9px; color:#31517a; background:#fbfcff; font:inherit; font-size:12px; }
     .count { font-size:13px; font-weight:750; }
+    .progress { color:var(--muted); font-size:12px; white-space:nowrap; }
     .badge { color:#31517a; background:#edf2f9; border-radius:999px; padding:6px 9px; font-size:11px; font-weight:750; }
     .canvas-wrap { min-height:580px; max-height:760px; padding:24px; display:flex; align-items:flex-start; justify-content:center; overflow:auto; overscroll-behavior:contain; background:linear-gradient(135deg,#f8fbff,#eef3fa); }
     .empty { text-align:center; color:var(--muted); max-width:340px; }
@@ -57,6 +60,9 @@
     .metric small { display:block; color:var(--muted); font-size:11px; margin-bottom:4px; }
     .metric strong { font-size:18px; }
     .zoom-hint { margin:10px 0 0; color:var(--muted); font-size:11px; text-align:center; }
+    .zoom-controls { display:flex; align-items:center; gap:6px; margin:10px auto 0; width:max-content; }
+    .zoom-controls button { min-width:34px; padding:7px 10px; font-size:14px; }
+    .zoom-level { min-width:56px; text-align:center; color:#31517a; font-size:12px; font-weight:800; }
     .note { margin-top:14px; color:var(--muted); font-size:11px; line-height:1.5; }
     @media (max-width:900px) { .shell{padding:20px 16px 32px} header{display:block}.status{display:inline-flex;margin-top:16px}.layout{grid-template-columns:1fr}.canvas-wrap{min-height:420px}.results{grid-template-columns:1fr 1fr} }
   </style>
@@ -109,13 +115,25 @@
 
       <section class="card workspace">
         <div class="toolbar">
-          <div class="toolbar-left"><span class="count" id="imageLabel">Chưa có ảnh</span><span class="badge" id="modelBadge">YOLO-World + SAM2.1</span></div>
-          <button id="downloadBtn" class="secondary" disabled>↓ Xuất JSON</button>
+          <div class="toolbar-left"><span class="count" id="imageLabel">Chưa có ảnh</span><span class="progress" id="progressLabel"></span><span class="badge" id="modelBadge">YOLO-World + SAM2.1</span></div>
+          <div class="toolbar-actions">
+            <select id="exportFormat" class="export-format" aria-label="Định dạng xuất file">
+              <option value="json">JSON</option>
+              <option value="csv">CSV</option>
+              <option value="yolo">YOLO TXT</option>
+            </select>
+            <button id="downloadBtn" class="secondary" disabled>↓ Xuất tất cả</button>
+          </div>
         </div>
         <div class="canvas-wrap" id="canvasWrap">
           <div class="empty"><div class="empty-icon">▧</div><strong>Chưa có kết quả</strong><p>Tải một ảnh lên, nhập prompt rồi bấm “Phân tích ảnh”.</p></div>
         </div>
-        <p class="zoom-hint">Cuộn trên ảnh để phóng to/thu nhỏ · khi ảnh lớn hơn khung, dùng thanh cuộn để xem toàn bộ</p>
+        <div class="zoom-controls" aria-label="Điều khiển zoom">
+          <button id="zoomOutBtn" class="secondary" type="button" title="Thu nhỏ">−</button>
+          <button id="zoomResetBtn" class="secondary zoom-level" type="button" title="Đặt lại zoom">100%</button>
+          <button id="zoomInBtn" class="secondary" type="button" title="Phóng to">+</button>
+        </div>
+        <p class="zoom-hint">Cuộn trên ảnh để phóng to/thu nhỏ theo vị trí chuột · phím D: ảnh trước · F: ảnh sau</p>
         <div class="results">
           <div class="metric"><small>Objects detected</small><strong id="objectMetric">—</strong></div>
           <div class="metric"><small>Confidence trung bình</small><strong id="confidenceMetric">—</strong></div>
@@ -128,33 +146,56 @@
 
   <script>
     const $ = (id) => document.getElementById(id);
-    let files = [], currentImage = null, currentBoxes = [], output = null, zoom = 1;
+    let files = [], currentImage = null, currentIndex = 0, currentBoxes = [], output = null, batchResults = [], zoom = 1;
     const imageInput = $('imageInput'), dropzone = $('dropzone'), canvasWrap = $('canvasWrap');
 
     imageInput.addEventListener('change', e => addFiles([...e.target.files]));
     ['dragenter','dragover'].forEach(name => dropzone.addEventListener(name, e => { e.preventDefault(); dropzone.classList.add('drag'); }));
     ['dragleave','drop'].forEach(name => dropzone.addEventListener(name, e => { e.preventDefault(); dropzone.classList.remove('drag'); }));
     dropzone.addEventListener('drop', e => addFiles([...e.dataTransfer.files].filter(f => f.type.startsWith('image/'))));
-    $('model').addEventListener('change', () => { $('modelBadge').textContent = $('model').selectedOptions[0].textContent.split(' · ')[0]; if (currentImage) { currentBoxes = []; output = null; renderStage(false); $('objectMetric').textContent = '—'; $('confidenceMetric').textContent = '—'; $('downloadBtn').disabled = true; } });
+    $('model').addEventListener('change', () => { $('modelBadge').textContent = $('model').selectedOptions[0].textContent.split(' · ')[0]; if (currentImage) { currentBoxes = []; output = null; batchResults = files.map(() => null); renderStage(false); $('objectMetric').textContent = '—'; $('confidenceMetric').textContent = '—'; $('downloadBtn').disabled = true; } });
     $('apiUrl').value = localStorage.getItem('m26_colab_api_url') || '';
     $('apiUrl').addEventListener('change', () => { $('apiUrl').value = normalizeApiUrl($('apiUrl').value); localStorage.setItem('m26_colab_api_url', $('apiUrl').value); checkHealth(); });
     $('healthBtn').addEventListener('click', checkHealth);
     $('clearBtn').addEventListener('click', clearAll);
     $('runBtn').addEventListener('click', analyze);
     $('downloadBtn').addEventListener('click', downloadJson);
+    $('zoomOutBtn').addEventListener('click', () => setZoom(zoom * 0.9));
+    $('zoomInBtn').addEventListener('click', () => setZoom(zoom * 1.1));
+    $('zoomResetBtn').addEventListener('click', () => setZoom(1));
+    document.addEventListener('keydown', e => {
+      if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.key.toLowerCase() === 'd') { e.preventDefault(); switchImage(-1); }
+      if (e.key.toLowerCase() === 'f') { e.preventDefault(); switchImage(1); }
+    });
     canvasWrap.addEventListener('wheel', e => {
       if (!currentImage) return;
       e.preventDefault();
-      zoom = Math.min(8, Math.max(0.25, zoom * (e.deltaY < 0 ? 1.1 : 0.9)));
-      updateStageSize();
+      const rect = canvasWrap.getBoundingClientRect();
+      setZoom(zoom * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - rect.left - 24, e.clientY - rect.top - 24);
     }, { passive:false });
     window.addEventListener('resize', updateStageSize);
 
     function addFiles(incoming) {
       files = incoming;
+      currentIndex = 0;
+      batchResults = files.map(() => null);
       $('fileList').innerHTML = files.map((f, i) => `<div class="file"><span>▧</span><b title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</b><small>${formatBytes(f.size)}</small></div>`).join('');
       $('runBtn').disabled = files.length === 0;
       if (files[0]) showPreview(files[0], false);
+    }
+
+    function switchImage(step) {
+      if (files.length < 2) return;
+      const nextIndex = currentIndex + step;
+      if (nextIndex < 0 || nextIndex >= files.length) return;
+      currentIndex = nextIndex;
+      currentBoxes = [];
+      output = batchResults[currentIndex];
+      currentBoxes = output?.boxes || [];
+      $('objectMetric').textContent = '—'; $('confidenceMetric').textContent = '—'; $('timeMetric').textContent = '—'; $('downloadBtn').disabled = true;
+      showPreview(files[currentIndex], Boolean(output));
+      if (output) updateMetrics(output);
     }
 
     function showPreview(file, withBoxes) {
@@ -167,7 +208,7 @@
     function renderStage(withBoxes) {
       const imgUrl = currentImage.url;
       $('canvasWrap').innerHTML = `<div class="stage"><img id="preview" src="${imgUrl}" alt="Ảnh preview" /></div>`;
-      $('imageLabel').textContent = currentImage.file.name;
+      $('imageLabel').textContent = `Ảnh ${currentIndex + 1}/${files.length} · ${currentImage.file.name}`;
       if (withBoxes) {
         currentBoxes.forEach(box => {
           if (box.mask_png_base64) {
@@ -186,37 +227,50 @@
       updateStageSize();
     }
 
+    function setZoom(nextZoom, pointerX, pointerY) {
+      if (!currentImage) return;
+      const oldWidth = canvasWrap.querySelector('.stage')?.offsetWidth || 0;
+      const oldScrollLeft = canvasWrap.scrollLeft, oldScrollTop = canvasWrap.scrollTop;
+      const x = pointerX ?? (canvasWrap.clientWidth - 48) / 2;
+      const y = pointerY ?? (canvasWrap.clientHeight - 48) / 2;
+      const imageX = oldWidth ? (oldScrollLeft + x) / oldWidth : 0.5;
+      const imageY = oldWidth ? (oldScrollTop + y) / (oldWidth * currentImage.height / currentImage.width) : 0.5;
+      zoom = Math.min(8, Math.max(0.25, nextZoom));
+      updateStageSize();
+      const newWidth = canvasWrap.querySelector('.stage')?.offsetWidth || oldWidth;
+      const newHeight = newWidth * currentImage.height / currentImage.width;
+      canvasWrap.scrollLeft = Math.max(0, imageX * newWidth - x);
+      canvasWrap.scrollTop = Math.max(0, imageY * newHeight - y);
+    }
+
     function updateStageSize() {
       const stage = canvasWrap.querySelector('.stage');
       if (!stage || !currentImage) return;
       const availableWidth = Math.max(1, canvasWrap.clientWidth - 48);
       const fitScale = availableWidth / currentImage.width;
       stage.style.width = Math.max(1, Math.round(currentImage.width * fitScale * zoom)) + 'px';
+      $('zoomResetBtn').textContent = Math.round(zoom * 100) + '%';
     }
 
     async function analyze() {
-      $('runBtn').disabled = true; $('runBtn').textContent = 'Đang phân tích…';
-      // Clear the previous prediction immediately so a new model/prompt never
-      // appears to be combined with stale boxes while inference is running.
-      currentBoxes = [];
-      output = null;
-      renderStage(false);
-      $('objectMetric').textContent = '—';
-      $('confidenceMetric').textContent = '—';
-      $('timeMetric').textContent = '…';
-      $('downloadBtn').disabled = true;
-      const started = performance.now();
+      if (!files.length) return;
+      $('runBtn').disabled = true; $('downloadBtn').disabled = true;
+      batchResults = files.map(() => null);
+      $('progressLabel').textContent = `Đã xong 0/${files.length}`;
+      const segment = $('segmentToggle').checked;
       try {
-        await new Promise(r => setTimeout(r, 350));
-        const result = await requestAnalysis(currentImage.file, $('prompt').value, $('model').value, $('segmentToggle').checked);
-        currentBoxes = result.boxes || [];
-        const elapsed = Math.round(performance.now() - started);
-        output = { ...result, image: currentImage.file.name, model: $('model').value, prompt: $('prompt').value, image_width: currentImage.width, image_height: currentImage.height, inference_ms: result.inference_ms ?? elapsed, boxes: currentBoxes };
-        $('connectionStatus').textContent = $('segmentToggle').checked ? 'Colab YOLO-World + SAM2.1 connected' : 'Colab YOLO-World connected';
-        renderStage(true);
-        $('objectMetric').textContent = currentBoxes.length;
-        $('confidenceMetric').textContent = currentBoxes.length ? Math.round(currentBoxes.reduce((a,b) => a+b.score,0)/currentBoxes.length*100) + '%' : '—';
-        $('timeMetric').textContent = elapsed + ' ms'; $('downloadBtn').disabled = false;
+        for (let index = 0; index < files.length; index++) {
+          $('runBtn').textContent = `Đang phân tích ${index + 1}/${files.length}…`;
+          await new Promise(resolve => setTimeout(resolve, 0));
+          const started = performance.now();
+          const result = await requestAnalysis(files[index], $('prompt').value, $('model').value, segment);
+          const elapsed = Math.round(performance.now() - started);
+          batchResults[index] = { ...result, image: files[index].name, model: $('model').value, prompt: $('prompt').value, image_width: result.image_width, image_height: result.image_height, inference_ms: result.inference_ms ?? elapsed, boxes: result.boxes || [] };
+          $('progressLabel').textContent = `Đã xong ${index + 1}/${files.length}`;
+          $('downloadBtn').disabled = false;
+          if (index === currentIndex) displayResult(index);
+        }
+        $('connectionStatus').textContent = segment ? 'Colab YOLO-World + SAM2.1 connected' : 'Colab YOLO-World connected';
       } catch (error) {
         $('connectionStatus').textContent = 'YOLO-World API báo lỗi';
         $('canvasWrap').innerHTML = `<div class="empty"><div class="empty-icon">!</div><strong>YOLO-World API báo lỗi</strong><p>${escapeHtml(error.message)}</p></div>`;
@@ -224,6 +278,24 @@
       } finally {
         $('runBtn').disabled = false; $('runBtn').textContent = '✦ Phân tích ảnh';
       }
+    }
+
+    function displayResult(index) {
+      const result = batchResults[index];
+      if (!result) return;
+      currentIndex = index;
+      output = result;
+      currentBoxes = result.boxes || [];
+      updateMetrics(result);
+      showPreview(files[index], true);
+    }
+
+    function updateMetrics(result) {
+      const boxes = result?.boxes || [];
+      $('objectMetric').textContent = boxes.length;
+      $('confidenceMetric').textContent = boxes.length ? Math.round(boxes.reduce((sum, box) => sum + box.score, 0) / boxes.length * 100) + '%' : '—';
+      $('timeMetric').textContent = result?.inference_ms != null ? result.inference_ms + ' ms' : '—';
+      $('downloadBtn').disabled = !result;
     }
 
     function normalizeApiUrl(value) { return value.trim().replace(/\/$/, ''); }
@@ -257,8 +329,36 @@
       return result;
     }
 
-    function downloadJson() { const blob = new Blob([JSON.stringify(output,null,2)], {type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='yoloworld-bboxes.json'; a.click(); URL.revokeObjectURL(a.href); }
-    function clearAll() { files=[]; currentImage=null; currentBoxes=[]; output=null; zoom=1; imageInput.value=''; $('fileList').innerHTML=''; $('canvasWrap').innerHTML='<div class="empty"><div class="empty-icon">▧</div><strong>Chưa có kết quả</strong><p>Tải một ảnh lên, nhập prompt rồi bấm “Phân tích ảnh”.</p></div>'; $('imageLabel').textContent='Chưa có ảnh'; $('objectMetric').textContent='—'; $('confidenceMetric').textContent='—'; $('timeMetric').textContent='—'; $('runBtn').disabled=true; $('downloadBtn').disabled=true; }
+    function downloadJson() {
+      const results = batchResults.filter(Boolean);
+      if (!results.length) return;
+      const format = $('exportFormat').value;
+      let content, mime, extension;
+      if (format === 'csv') {
+        const header = 'image,label,score,x,y,width,height,image_width,image_height\\n';
+        const rows = results.flatMap(result => (result.boxes || []).map(box => [result.image, box.label, box.score, box.x, box.y, box.width, box.height, result.image_width, result.image_height].map(csvCell).join(',')));
+        content = header + rows.join('\\n') + (rows.length ? '\\n' : ''); mime = 'text/csv;charset=utf-8'; extension = 'csv';
+      } else if (format === 'yolo') {
+        const labels = [...new Set(results.flatMap(result => (result.boxes || []).map(box => box.label)))];
+        const lines = results.flatMap(result => {
+          const rows = (result.boxes || []).map(box => {
+            const classId = labels.indexOf(box.label);
+            const cx = (box.x + box.width / 2) / result.image_width;
+            const cy = (box.y + box.height / 2) / result.image_height;
+            const w = box.width / result.image_width;
+            const h = box.height / result.image_height;
+            return `${classId} ${cx.toFixed(6)} ${cy.toFixed(6)} ${w.toFixed(6)} ${h.toFixed(6)}`;
+          });
+          return [`# image: ${result.image}`, ...rows];
+        });
+        content = `# classes: ${labels.map((label, index) => `${index}:${label}`).join(', ')}\\n` + lines.join('\\n') + '\\n'; mime = 'text/plain;charset=utf-8'; extension = 'txt';
+      } else {
+        content = JSON.stringify({ results, total_images: results.length, total_images_selected: files.length }, null, 2); mime = 'application/json'; extension = 'json';
+      }
+      const blob = new Blob([content], {type:mime}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`yoloworld-batch.${extension}`; a.click(); URL.revokeObjectURL(a.href);
+    }
+    function csvCell(value) { const text = String(value ?? ''); return /[",\\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text; }
+    function clearAll() { files=[]; currentImage=null; currentIndex=0; currentBoxes=[]; output=null; batchResults=[]; zoom=1; imageInput.value=''; $('fileList').innerHTML=''; $('canvasWrap').innerHTML='<div class="empty"><div class="empty-icon">▧</div><strong>Chưa có kết quả</strong><p>Tải một ảnh lên, nhập prompt rồi bấm “Phân tích ảnh”.</p></div>'; $('imageLabel').textContent='Chưa có ảnh'; $('progressLabel').textContent=''; $('objectMetric').textContent='—'; $('confidenceMetric').textContent='—'; $('timeMetric').textContent='—'; $('runBtn').disabled=true; $('downloadBtn').disabled=true; }
     function formatBytes(n) { return n < 1024*1024 ? Math.round(n/1024)+' KB' : (n/1024/1024).toFixed(1)+' MB'; }
     function escapeHtml(s) { return s.replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[c])); }
   </script>
